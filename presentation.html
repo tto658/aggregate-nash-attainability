@@ -855,42 +855,6 @@
         </aside>
       </section>
 
-      <!-- SLIDE 9: BEST-RESPONSE FIXED POINT (INTERACTIVE) -->
-      <section data-chrome="true" data-section="2">
-        <div class="frame-header">
-          <span>Visualizing Equilibrium: Best-Response Fixed Point</span>
-          <span class="badge-interactive">Interactive</span>
-        </div>
-        <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-55-45">
-            <div>
-              <div id="plot-br-fp" class="plot-box tall"></div>
-            </div>
-            <div>
-              <p style="margin:0 0 10px; font-size:19px;"><span class="ox">Why must they intersect?</span></p>
-              <ul class="clean-list compact">
-                <li><span class="ox">Closed domain:</span> Optimizer strategies $(r_1, r_2)$ live in $[0,1]^2$.</li>
-                <li><span class="ox">Upper hemicontinuity:</span> Payoffs $\tilde{u}_i(r)$ are continuous in $r$, so best responses have no gaps.</li>
-                <li><span class="gd">Fixed-point property:</span> By Kakutani/Nash, the curves must cross at some $(r_1^*, r_2^*)$.</li>
-              </ul>
-              <div class="ctrl-panel" style="margin-top:12px;">
-                <div class="ctrl-row">
-                  <label>Shift $\alpha$:</label>
-                  <input type="range" id="br-shift" min="-0.25" max="0.25" step="0.01" value="0" />
-                  <span class="ctrl-val" id="br-shift-val">0.00</span>
-                </div>
-                <div style="font-size:14px; color:var(--muted);">
-                  Shifting $\alpha$ shifts the effective best-response curves inside $[0,1]^2$, moving the fixed point $(r_1^*, r_2^*)$.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Intuition for Nash existence in [0,1]^2: continuous payoffs imply upper-hemicontinuous best responses with no gaps, so the curves must intersect at (r_1^*, r_2^*).
-        </aside>
-      </section>
-
       <!-- SLIDE 10: MATH PRIMER -->
       <section data-chrome="true" data-section="2">
         <div class="frame-header">Math Primer: Simplex, Support, &amp; Multilinearity</div>
@@ -1469,6 +1433,42 @@
         </div>
         <aside class="notes">
           Thank you for your attention—we're happy to take any questions.
+        </aside>
+      </section>
+
+      <!-- BACKUP SLIDE: BEST-RESPONSE FIXED POINT (INTERACTIVE) -->
+      <section data-chrome="true" data-section="5">
+        <div class="frame-header">
+          <span>Backup: Visualizing Equilibrium (Best-Response Fixed Point)</span>
+          <span class="badge-interactive">Backup</span>
+        </div>
+        <div class="frame-body" data-prevent-swipe>
+          <div class="cols cols-55-45">
+            <div>
+              <div id="plot-br-fp" class="plot-box tall"></div>
+            </div>
+            <div>
+              <p style="margin:0 0 10px; font-size:19px;"><span class="ox">Why must they intersect?</span></p>
+              <ul class="clean-list compact">
+                <li><span class="ox">Closed domain:</span> Optimizer strategies $(r_1, r_2)$ live in $[0,1]^2$.</li>
+                <li><span class="ox">Upper hemicontinuity:</span> Payoffs $\tilde{u}_i(r)$ are continuous in $r$, so best responses have no gaps.</li>
+                <li><span class="gd">Fixed-point property:</span> By Kakutani/Nash, the curves must cross at some $(r_1^*, r_2^*)$.</li>
+              </ul>
+              <div class="ctrl-panel" style="margin-top:12px;">
+                <div class="ctrl-row">
+                  <label>Shift $\alpha$:</label>
+                  <input type="range" id="br-shift" min="-0.25" max="0.25" step="0.01" value="0" />
+                  <span class="ctrl-val" id="br-shift-val">0.00</span>
+                </div>
+                <div style="font-size:14px; color:var(--muted);">
+                  Shifting $\alpha$ shifts the effective best-response curves inside $[0,1]^2$, moving the fixed point $(r_1^*, r_2^*)$.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Backup slide: Intuition for Nash existence in [0,1]^2: continuous payoffs imply upper-hemicontinuous best responses with no gaps, so the curves must intersect at (r_1^*, r_2^*).
         </aside>
       </section>
 

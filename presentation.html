@@ -1292,7 +1292,23 @@
         </aside>
       </section>
 
-      <!-- SLIDE 16: SET-THEORETIC VIEW -->
+      <!-- SLIDE 16: PROOF INTUITION -->
+      <section data-chrome="true" data-section="3">
+        <div class="frame-header">Proof Intuition: Why Interior Equilibria Are Nash</div>
+        <div class="frame-body">
+          <ul class="clean-list">
+            <li><span class="ox">1. Start in the interior:</span> Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) &gt; \alpha_i b_i(a_i)$ for all $i, a_i$.</li>
+            <li><span class="ox">2. Full support of $r_i$:</span> $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} &gt; 0$ for <em>every</em> action $a_i \in A_i$.</li>
+            <li><span class="ox">3. Multilinearity:</span> Since $r_i \in BR_i(x_{-i})$ has full support, <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
+            <li><span class="gd">4. Conclusion:</span> $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          4-step chain: start in interior -> r_i has full support -> by multilinearity, every action is optimal -> x_i itself is a best response, so x is in NE(G)!
+        </aside>
+      </section>
+
+      <!-- SLIDE 17: SET-THEORETIC VIEW -->
       <section data-chrome="true" data-section="3">
         <div class="frame-header">Visualizing Proposition 2: Set-Theoretic View</div>
         <div class="frame-body">
@@ -1342,22 +1358,6 @@
         </div>
         <aside class="notes">
           Point to the three regions: pruned NE outside D, exact coincidence of H^A and NE inside ri D, and new equilibria confined to the boundary ring partial D.
-        </aside>
-      </section>
-
-      <!-- SLIDE 17: PROOF INTUITION -->
-      <section data-chrome="true" data-section="3">
-        <div class="frame-header">Proof Intuition: Why Interior Equilibria Are Nash</div>
-        <div class="frame-body">
-          <ul class="clean-list">
-            <li><span class="ox">1. Start in the interior:</span> Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) &gt; \alpha_i b_i(a_i)$ for all $i, a_i$.</li>
-            <li><span class="ox">2. Full support of $r_i$:</span> $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} &gt; 0$ for <em>every</em> action $a_i \in A_i$.</li>
-            <li><span class="ox">3. Multilinearity:</span> Since $r_i \in BR_i(x_{-i})$ has full support, <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
-            <li><span class="gd">4. Conclusion:</span> $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.</li>
-          </ul>
-        </div>
-        <aside class="notes">
-          4-step chain: start in interior -> r_i has full support -> by multilinearity, every action is optimal -> x_i itself is a best response, so x is in NE(G)!
         </aside>
       </section>
 

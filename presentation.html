@@ -1114,10 +1114,6 @@
                   <button class="btn-small secondary" onclick="setEx3Preset('noise')">Pure Noise</button>
                 </div>
               </div>
-
-              <div id="ex3-status" class="status-pill status-ok" style="width:100%; box-sizing:border-box; text-align:center; font-size:17px; margin:7px 0;">
-                Boundary Equilibrium $(U, M)$ Holds!
-              </div>
             </div>
 
             <!-- Right: Toggleable 3D Views -->
@@ -1852,17 +1848,6 @@
       document.getElementById('ex3-a2-val').textContent = a2.toFixed(2);
 
       const res = computeEx3(a1, a2, ex3B1, ex3B2);
-
-      const pill = document.getElementById('ex3-status');
-      if (res.eqHolds) {
-        pill.className = 'status-pill status-ok';
-        pill.textContent = 'Boundary Equilibrium (U, M) Holds! (x ∈ Hᴬ \\ NE)';
-      } else {
-        pill.className = 'status-pill status-bad';
-        pill.textContent = !res.p1OK
-          ? 'Broken: P1 prefers D or C over U!'
-          : 'Broken: P2 prefers L or R over M!';
-      }
 
       const haList = findAllEx3HA(a1, a2, ex3B1, ex3B2);
       document.getElementById('ex3-tab-ha').textContent = `All Hᴬ (${haList.length})`;

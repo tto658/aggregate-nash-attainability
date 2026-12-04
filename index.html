@@ -1224,7 +1224,25 @@
         </aside>
       </section>
 
-      <!-- SLIDE 14: GEOMETRY (INTERACTIVE 3D/2D) -->
+      <!-- SLIDE 14: PROPOSITION 2 -->
+      <section data-chrome="true" data-section="3">
+        <div class="frame-header">Proposition 2: New Equilibria Lie on the Boundary</div>
+        <div class="frame-body">
+          <p style="margin:0 0 12px;"><span class="ox">Aggregate-feasible set:</span> $D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $&gt;$) and boundary $\partial D(\alpha,b)$.</p>
+          <div class="gold-box" style="text-align:center; font-size: 25px;">
+            <span class="gd">Proposition 2:</span> $\qquad H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b)$
+          </div>
+          <ul class="clean-list" style="margin-top:12px;">
+            <li>Any new equilibrium $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$ lies on $\partial D(\alpha,b)$.</li>
+            <li>Non-optimal actions are played <span class="gd">exclusively by behavioral types</span>: $r_i(a_i) = 0$ and $x_i(a_i) = \alpha_i b_i(a_i) &gt; 0$.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Feasible set D(alpha, b) is the product of those sub-simplices across all roles. Takeaway: any new equilibrium must lie on the boundary partial D(alpha, b), where non-optimal actions are played exclusively by behavioral types (r_i = 0).
+        </aside>
+      </section>
+
+      <!-- SLIDE 15: GEOMETRY (INTERACTIVE 3D/2D) -->
       <section data-chrome="true" data-section="3">
         <div class="frame-header">
           <span>Geometry: Relative Interior vs. Relative Boundary</span>
@@ -1274,41 +1292,7 @@
         </aside>
       </section>
 
-      <!-- SLIDE 15: PROPOSITION 2 -->
-      <section data-chrome="true" data-section="3">
-        <div class="frame-header">Proposition 2: New Equilibria Lie on the Boundary</div>
-        <div class="frame-body">
-          <p style="margin:0 0 12px;"><span class="ox">Aggregate-feasible set:</span> $D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $&gt;$) and boundary $\partial D(\alpha,b)$.</p>
-          <div class="gold-box" style="text-align:center; font-size: 25px;">
-            <span class="gd">Proposition 2:</span> $\qquad H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b)$
-          </div>
-          <ul class="clean-list" style="margin-top:12px;">
-            <li>Any new equilibrium $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$ lies on $\partial D(\alpha,b)$.</li>
-            <li>Non-optimal actions are played <span class="gd">exclusively by behavioral types</span>: $r_i(a_i) = 0$ and $x_i(a_i) = \alpha_i b_i(a_i) &gt; 0$.</li>
-          </ul>
-        </div>
-        <aside class="notes">
-          Feasible set D(alpha, b) is the product of those sub-simplices across all roles. Takeaway: any new equilibrium must lie on the boundary partial D(alpha, b), where non-optimal actions are played exclusively by behavioral types (r_i = 0).
-        </aside>
-      </section>
-
-      <!-- SLIDE 16: PROOF INTUITION -->
-      <section data-chrome="true" data-section="3">
-        <div class="frame-header">Proof Intuition: Why Interior Equilibria Are Nash</div>
-        <div class="frame-body">
-          <ul class="clean-list">
-            <li><span class="ox">1. Start in the interior:</span> Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) &gt; \alpha_i b_i(a_i)$ for all $i, a_i$.</li>
-            <li><span class="ox">2. Full support of $r_i$:</span> $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} &gt; 0$ for <em>every</em> action $a_i \in A_i$.</li>
-            <li><span class="ox">3. Multilinearity:</span> Since $r_i \in BR_i(x_{-i})$ has full support, <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
-            <li><span class="gd">4. Conclusion:</span> $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.</li>
-          </ul>
-        </div>
-        <aside class="notes">
-          4-step chain: start in interior -> r_i has full support -> by multilinearity, every action is optimal -> x_i itself is a best response, so x is in NE(G)!
-        </aside>
-      </section>
-
-      <!-- SLIDE 17: SET-THEORETIC VIEW -->
+      <!-- SLIDE 16: SET-THEORETIC VIEW -->
       <section data-chrome="true" data-section="3">
         <div class="frame-header">Visualizing Proposition 2: Set-Theoretic View</div>
         <div class="frame-body">
@@ -1358,6 +1342,22 @@
         </div>
         <aside class="notes">
           Point to the three regions: pruned NE outside D, exact coincidence of H^A and NE inside ri D, and new equilibria confined to the boundary ring partial D.
+        </aside>
+      </section>
+
+      <!-- SLIDE 17: PROOF INTUITION -->
+      <section data-chrome="true" data-section="3">
+        <div class="frame-header">Proof Intuition: Why Interior Equilibria Are Nash</div>
+        <div class="frame-body">
+          <ul class="clean-list">
+            <li><span class="ox">1. Start in the interior:</span> Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) &gt; \alpha_i b_i(a_i)$ for all $i, a_i$.</li>
+            <li><span class="ox">2. Full support of $r_i$:</span> $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} &gt; 0$ for <em>every</em> action $a_i \in A_i$.</li>
+            <li><span class="ox">3. Multilinearity:</span> Since $r_i \in BR_i(x_{-i})$ has full support, <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
+            <li><span class="gd">4. Conclusion:</span> $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          4-step chain: start in interior -> r_i has full support -> by multilinearity, every action is optimal -> x_i itself is a best response, so x is in NE(G)!
         </aside>
       </section>
 

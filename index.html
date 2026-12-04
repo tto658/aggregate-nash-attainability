@@ -1082,6 +1082,11 @@
                   <input type="range" id="ex1-bx" min="0" max="1" step="0.01" value="0.50" />
                   <span class="ctrl-val" id="ex1-bx-val">0.50</span>
                 </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" onclick="setEx1Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" onclick="setEx1Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" onclick="setEx1Preset('noise')">Pure Noise</button>
+                </div>
               </div>
               <div id="ex1-status" class="status-pill status-ok" style="margin-top:6px; width:100%; box-sizing:border-box; text-align:center; font-size:13.5px;">
                 NE Survives ($\alpha = 0.30 \le \bar{\alpha} = 0.50$)
@@ -1205,6 +1210,11 @@
                   <label style="min-width:98px;">$b_2(L)$:</label>
                   <input type="range" id="ex2-b2" min="0" max="1" step="0.01" value="0.80" />
                   <span class="ctrl-val" id="ex2-b2-val">0.80</span>
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" onclick="setEx2Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" onclick="setEx2Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" onclick="setEx2Preset('noise')">Pure Noise</button>
                 </div>
               </div>
               <div id="ex2-readout" style="font-size:13.5px; margin-top:6px; line-height:1.42;"></div>
@@ -1404,9 +1414,10 @@
                   <input type="range" id="ex3-b2" min="0" max="1" step="0.01" value="0.10" />
                   <span class="ctrl-val" id="ex3-b2-val">0.10</span>
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                  <span style="font-size:12px; color:var(--muted);">Controls active player's bᵢ ∈ Δ</span>
-                  <button class="btn-small" onclick="resetEx3()">Reset Example 3</button>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" onclick="setEx3Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" onclick="setEx3Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" onclick="setEx3Preset('noise')">Pure Noise</button>
                 </div>
               </div>
 
@@ -2077,6 +2088,25 @@
     ['ex1-a', 'ex1-alpha', 'ex1-bm', 'ex1-bx'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateEx1);
     });
+    function setEx1Preset(mode) {
+      if (mode === 'baseline') {
+        document.getElementById('ex1-a').value = 2.0;
+        document.getElementById('ex1-alpha').value = 0.30;
+        document.getElementById('ex1-bm').value = 1.00;
+        document.getElementById('ex1-bx').value = 0.50;
+      } else if (mode === 'break') {
+        document.getElementById('ex1-a').value = 2.0;
+        document.getElementById('ex1-alpha').value = 0.55;
+        document.getElementById('ex1-bm').value = 1.00;
+        document.getElementById('ex1-bx').value = 0.50;
+      } else if (mode === 'noise') {
+        document.getElementById('ex1-a').value = 2.0;
+        document.getElementById('ex1-alpha').value = 0.90;
+        document.getElementById('ex1-bm').value = 0.50;
+        document.getElementById('ex1-bx').value = 0.50;
+      }
+      updateEx1();
+    }
 
     // =========================================================================
     // INTERACTIVE 5: Example 2 Coordination Game (Slide 13)
@@ -2166,6 +2196,22 @@
     ['ex2-alpha', 'ex2-b1', 'ex2-b2'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateEx2);
     });
+    function setEx2Preset(mode) {
+      if (mode === 'baseline') {
+        document.getElementById('ex2-alpha').value = 0.40;
+        document.getElementById('ex2-b1').value = 0.80;
+        document.getElementById('ex2-b2').value = 0.80;
+      } else if (mode === 'break') {
+        document.getElementById('ex2-alpha').value = 0.45;
+        document.getElementById('ex2-b1').value = 0.80;
+        document.getElementById('ex2-b2').value = 0.80;
+      } else if (mode === 'noise') {
+        document.getElementById('ex2-alpha').value = 0.90;
+        document.getElementById('ex2-b1').value = 0.50;
+        document.getElementById('ex2-b2').value = 0.50;
+      }
+      updateEx2();
+    }
 
     // =========================================================================
     // INTERACTIVE 6: Geometry Sub-Simplex 3D (Slide 14)
@@ -2358,11 +2404,23 @@
       updateEx3();
     }
 
-    function resetEx3() {
-      document.getElementById('ex3-a1').value = 0.20;
-      document.getElementById('ex3-a2').value = 0.20;
-      ex3B1 = [0.80, 0.10, 0.10];
-      ex3B2 = [0.10, 0.10, 0.80];
+    function setEx3Preset(mode) {
+      if (mode === 'baseline') {
+        document.getElementById('ex3-a1').value = 0.20;
+        document.getElementById('ex3-a2').value = 0.20;
+        ex3B1 = [0.80, 0.10, 0.10];
+        ex3B2 = [0.10, 0.10, 0.80];
+      } else if (mode === 'break') {
+        document.getElementById('ex3-a1').value = 0.20;
+        document.getElementById('ex3-a2').value = 0.05;
+        ex3B1 = [0.80, 0.10, 0.10];
+        ex3B2 = [0.10, 0.10, 0.80];
+      } else if (mode === 'noise') {
+        document.getElementById('ex3-a1').value = 0.90;
+        document.getElementById('ex3-a2').value = 0.90;
+        ex3B1 = [0.34, 0.33, 0.33];
+        ex3B2 = [0.33, 0.33, 0.34];
+      }
       syncEx3BUI();
       updateEx3();
     }

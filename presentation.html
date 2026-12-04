@@ -1337,7 +1337,6 @@
               <div id="ex3-status" class="status-pill status-ok" style="width:100%; box-sizing:border-box; text-align:center; font-size:17px; margin:7px 0;">
                 Boundary Equilibrium $(U, M)$ Holds!
               </div>
-              <div id="ex3-readout" style="font-size:17.5px; line-height:1.45; background:#fff; border:1px solid #dce4ef; border-radius:6px; padding:10px 12px;"></div>
             </div>
 
             <!-- Right: Toggleable 3D Views -->
@@ -2286,14 +2285,6 @@
           ? 'Broken: P1 prefers D or C over U!'
           : 'Broken: P2 prefers L or R over M!';
       }
-
-      document.getElementById('ex3-readout').innerHTML = `
-        <strong>x₁</strong> = (${res.x1.map(v => v.toFixed(2)).join(', ')}), &nbsp;
-        <strong>x₂</strong> = (${res.x2.map(v => v.toFixed(2)).join(', ')})<br/>
-        <strong>u₁(·, x₂):</strong> U=<span class="${res.p1OK?'gn':'rd'}">${res.u1U.toFixed(2)}</span>, C=${res.u1C.toFixed(2)}, D=${res.u1D.toFixed(2)}<br/>
-        <strong>u₂(x₁, ·):</strong> L=${res.u2L.toFixed(2)}, M=<span class="${res.p2OK?'gn':'rd'}">${res.u2M.toFixed(2)}</span>, R=${res.u2R.toFixed(2)}<br/>
-        <strong>Unique NE (1/3,1/3,1/3):</strong> <span class="${res.neSurvives?'ox':'rd'}">${res.neSurvives ? 'Survives' : 'Pruned'}</span>
-      `;
 
       const haList = findAllEx3HA(a1, a2, ex3B1, ex3B2);
       document.getElementById('ex3-tab-ha').textContent = `All Hᴬ (${haList.length})`;

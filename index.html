@@ -853,125 +853,125 @@
           <span>Example 1: Asymmetric Matching Pennies</span>
         </div>
         <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-45-55" style="align-items:center; gap:20px;">
+          <div class="cols" style="grid-template-columns: 1.38fr 0.62fr; align-items:center; gap:26px;">
             <div>
               <!-- 2x2 Matrix with Attached Bar Charts -->
-              <div style="background:#fff; border:1px solid #dce4ef; border-radius:8px; padding:10px 12px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:center; gap:12px; font-size:15.5px; margin-bottom:6px; flex-wrap:wrap;">
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--oxford); border-radius:2px;"></span> Optimizer $(1-\alpha)r_i$</span>
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--gold); border-radius:2px;"></span> Behavioral $\alpha b_i$</span>
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--green); opacity:0.75; border-radius:2px;"></span> NE $\sigma_i$</span>
+              <div style="background:#fff; border:2px solid #64748b; border-radius:10px; padding:16px 20px;">
+                <div style="display:flex; justify-content:center; gap:18px; font-size:17px; margin-bottom:10px; flex-wrap:wrap;">
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--oxford); border-radius:2px;"></span> Optimizer $(1-\alpha)r_i$</span>
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--gold); border-radius:2px;"></span> Behavioral $\alpha b_i$</span>
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--green); opacity:0.75; border-radius:2px;"></span> NE $\sigma_i$</span>
                 </div>
-                <div style="display:grid; grid-template-columns: 110px 1fr; grid-template-rows: 86px 1fr; gap:5px; align-items:stretch;">
+                <div style="display:grid; grid-template-columns: 160px 1fr; grid-template-rows: 132px 1fr; gap:8px; align-items:stretch;">
                   <!-- Corner -->
-                  <div style="display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end; padding:3px; font-size:15px; color:var(--muted); text-align:right; line-height:1.25;">
+                  <div style="display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end; padding:4px; font-size:16px; color:var(--muted); text-align:right; line-height:1.3;">
                     <div><strong class="gd">Col $X$</strong> ↑</div>
                     <div><strong class="ox">Row $M$</strong> ←</div>
                   </div>
                   <!-- Col X Vertical Bars -->
-                  <div style="display:grid; grid-template-columns: 38px 1fr 1fr; gap:4px; align-items:end;">
+                  <div style="display:grid; grid-template-columns: 52px 1fr 1fr; gap:6px; align-items:end;">
                     <div></div>
                     <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
-                      <div id="ex1-cH-lbl" style="font-size:16px; font-weight:700; color:var(--green); margin-bottom:2px;">0.67</div>
-                      <div style="display:flex; gap:3px; align-items:flex-end;">
-                        <div style="width:24px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                      <div id="ex1-cH-lbl" style="font-size:18px; font-weight:700; color:var(--green); margin-bottom:3px;">0.67</div>
+                      <div style="display:flex; gap:4px; align-items:flex-end;">
+                        <div style="width:38px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-cH-beh" style="width:100%; background:var(--gold); transition:height 0.08s;"></div>
                           <div id="ex1-cH-opt" style="width:100%; background:var(--oxford); transition:height 0.08s;"></div>
                         </div>
-                        <div title="Nash σ_X(H)" style="width:10px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                        <div title="Nash σ_X(H)" style="width:15px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-cH-ne" style="width:100%; background:var(--green); opacity:0.75; transition:height 0.08s;"></div>
                         </div>
                       </div>
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
-                      <div id="ex1-cT-lbl" style="font-size:16px; font-weight:700; color:var(--green); margin-bottom:2px;">0.33</div>
-                      <div style="display:flex; gap:3px; align-items:flex-end;">
-                        <div style="width:24px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                      <div id="ex1-cT-lbl" style="font-size:18px; font-weight:700; color:var(--green); margin-bottom:3px;">0.33</div>
+                      <div style="display:flex; gap:4px; align-items:flex-end;">
+                        <div style="width:38px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-cT-beh" style="width:100%; background:var(--gold); transition:height 0.08s;"></div>
                           <div id="ex1-cT-opt" style="width:100%; background:var(--oxford); transition:height 0.08s;"></div>
                         </div>
-                        <div title="Nash σ_X(T)" style="width:10px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                        <div title="Nash σ_X(T)" style="width:15px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-cT-ne" style="width:100%; background:var(--green); opacity:0.75; transition:height 0.08s;"></div>
                         </div>
                       </div>
                     </div>
                   </div>
                   <!-- Row M Horizontal Bars -->
-                  <div style="display:grid; grid-template-rows: 26px 1fr 1fr; gap:4px; align-items:center;">
+                  <div style="display:grid; grid-template-rows: 40px 1fr 1fr; gap:6px; align-items:center;">
                     <div></div>
-                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:4px;">
-                      <span id="ex1-rH-lbl" style="font-size:16px; font-weight:700; color:var(--green);">0.50</span>
-                      <div style="display:flex; flex-direction:column; gap:2px; align-items:flex-end;">
-                        <div style="width:66px; height:16px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
+                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                      <span id="ex1-rH-lbl" style="font-size:18px; font-weight:700; color:var(--green);">0.50</span>
+                      <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-end;">
+                        <div style="width:96px; height:24px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 0 0 4px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-rH-beh" style="height:100%; background:var(--gold); transition:width 0.08s;"></div>
                           <div id="ex1-rH-opt" style="height:100%; background:var(--oxford); transition:width 0.08s;"></div>
                         </div>
-                        <div title="Nash σ_M(H)" style="width:66px; height:7px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:2px 0 0 2px; display:flex; justify-content:flex-end; overflow:hidden;">
+                        <div title="Nash σ_M(H)" style="width:96px; height:10px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-rH-ne" style="height:100%; background:var(--green); opacity:0.75; transition:width 0.08s;"></div>
                         </div>
                       </div>
                     </div>
-                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:4px;">
-                      <span id="ex1-rT-lbl" style="font-size:16px; font-weight:700; color:var(--green);">0.50</span>
-                      <div style="display:flex; flex-direction:column; gap:2px; align-items:flex-end;">
-                        <div style="width:66px; height:16px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
+                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                      <span id="ex1-rT-lbl" style="font-size:18px; font-weight:700; color:var(--green);">0.50</span>
+                      <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-end;">
+                        <div style="width:96px; height:24px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 0 0 4px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-rT-beh" style="height:100%; background:var(--gold); transition:width 0.08s;"></div>
                           <div id="ex1-rT-opt" style="height:100%; background:var(--oxford); transition:width 0.08s;"></div>
                         </div>
-                        <div title="Nash σ_M(T)" style="width:66px; height:7px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:2px 0 0 2px; display:flex; justify-content:flex-end; overflow:hidden;">
+                        <div title="Nash σ_M(T)" style="width:96px; height:10px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex1-rT-ne" style="height:100%; background:var(--green); opacity:0.75; transition:width 0.08s;"></div>
                         </div>
                       </div>
                     </div>
                   </div>
                   <!-- 2x2 Matrix -->
-                  <div style="display:grid; grid-template-columns: 38px 1fr 1fr; grid-template-rows: 26px 1fr 1fr; gap:4px; font-size:18px;">
+                  <div style="display:grid; grid-template-columns: 52px 1fr 1fr; grid-template-rows: 40px 1fr 1fr; gap:6px; font-size:25px;">
                     <div></div>
-                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$H$</div>
-                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$T$</div>
-                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$H$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$1, 0$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 1$</div>
-                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$T$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 1$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;"><span id="ex1-a-cell" class="gd">2.0</span>, $0$</div>
+                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$H$</div>
+                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$T$</div>
+                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$H$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$1, 0$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$0, 1$</div>
+                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$T$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$0, 1$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;"><span id="ex1-a-cell" class="gd">2.0</span>, $0$</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div class="ctrl-panel" style="padding:14px 18px;">
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Asymmetry $a$:</label>
+              <div class="ctrl-panel" style="padding:8px 10px;">
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$a$:</label>
                   <input type="range" id="ex1-a" min="1" max="5" step="0.1" value="2" />
-                  <span class="ctrl-val" id="ex1-a-val">2.0</span>
+                  <span class="ctrl-val" id="ex1-a-val" style="font-size:14px; min-width:38px;">2.0</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Share $\alpha$:</label>
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$\alpha$:</label>
                   <input type="range" id="ex1-alpha" min="0" max="0.90" step="0.01" value="0.30" />
-                  <span class="ctrl-val" id="ex1-alpha-val">0.30</span>
+                  <span class="ctrl-val" id="ex1-alpha-val" style="font-size:14px; min-width:38px;">0.30</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_M(H)$:</label>
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$b_M(H)$:</label>
                   <input type="range" id="ex1-bm" min="0" max="1" step="0.01" value="1.00" />
-                  <span class="ctrl-val" id="ex1-bm-val">1.00</span>
+                  <span class="ctrl-val" id="ex1-bm-val" style="font-size:14px; min-width:38px;">1.00</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_X(H)$:</label>
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$b_X(H)$:</label>
                   <input type="range" id="ex1-bx" min="0" max="1" step="0.01" value="0.50" />
-                  <span class="ctrl-val" id="ex1-bx-val">0.50</span>
+                  <span class="ctrl-val" id="ex1-bx-val" style="font-size:14px; min-width:38px;">0.50</span>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                  <button class="btn-small secondary" onclick="setEx1Preset('baseline')">Paper Baseline</button>
-                  <button class="btn-small secondary" onclick="setEx1Preset('break')">Threshold Break</button>
-                  <button class="btn-small secondary" onclick="setEx1Preset('noise')">Pure Noise</button>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx1Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx1Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx1Preset('noise')">Pure Noise</button>
                 </div>
               </div>
-              <div id="ex1-status" class="status-pill status-ok" style="margin-top:12px; width:100%; box-sizing:border-box; text-align:center; font-size:18px;">
+              <div id="ex1-status" class="status-pill status-ok" style="margin-top:8px; width:100%; box-sizing:border-box; text-align:center; font-size:15px; padding:5px 8px;">
                 NE Survives ($\alpha = 0.30 \le \bar{\alpha} = 0.50$)
               </div>
-              <div id="ex1-readout" style="font-size:18px; color:var(--ink); line-height:1.5; margin-top:6px;"></div>
+              <div id="ex1-readout" style="font-size:15px; color:var(--ink); line-height:1.4; margin-top:4px;"></div>
             </div>
           </div>
         </div>
@@ -986,116 +986,116 @@
           <span>Example 2: Coordination Game</span>
         </div>
         <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-45-55" style="align-items:center; gap:20px;">
+          <div class="cols" style="grid-template-columns: 1.38fr 0.62fr; align-items:center; gap:26px;">
             <div>
               <!-- 2x2 Matrix with Attached Bar Charts -->
-              <div style="background:#fff; border:1px solid #dce4ef; border-radius:8px; padding:10px 12px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:center; gap:12px; font-size:15.5px; margin-bottom:6px; flex-wrap:wrap;">
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--oxford); border-radius:2px;"></span> Optimizer $(1-\alpha)r_i$</span>
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--gold); border-radius:2px;"></span> Behavioral $\alpha b_i$</span>
-                  <span><span style="display:inline-block; width:9px; height:9px; background:var(--green); opacity:0.75; border-radius:2px;"></span> Mixed NE $\sigma^{\mathrm{mix}}$</span>
+              <div style="background:#fff; border:2px solid #64748b; border-radius:10px; padding:16px 20px;">
+                <div style="display:flex; justify-content:center; gap:18px; font-size:17px; margin-bottom:10px; flex-wrap:wrap;">
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--oxford); border-radius:2px;"></span> Optimizer $(1-\alpha)r_i$</span>
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--gold); border-radius:2px;"></span> Behavioral $\alpha b_i$</span>
+                  <span><span style="display:inline-block; width:11px; height:11px; background:var(--green); opacity:0.75; border-radius:2px;"></span> Mixed NE $\sigma^{\mathrm{mix}}$</span>
                 </div>
-                <div style="display:grid; grid-template-columns: 110px 1fr; grid-template-rows: 86px 1fr; gap:5px; align-items:stretch;">
-                  <div style="display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end; padding:3px; font-size:15px; color:var(--muted); text-align:right; line-height:1.25;">
+                <div style="display:grid; grid-template-columns: 160px 1fr; grid-template-rows: 132px 1fr; gap:8px; align-items:stretch;">
+                  <div style="display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end; padding:4px; font-size:16px; color:var(--muted); text-align:right; line-height:1.3;">
                     <div><strong class="gd">Col P2</strong> ↑</div>
                     <div><strong class="ox">Row P1</strong> ←</div>
                   </div>
                   <!-- Col P2 Vertical Bars -->
-                  <div style="display:grid; grid-template-columns: 38px 1fr 1fr; gap:4px; align-items:end;">
+                  <div style="display:grid; grid-template-columns: 52px 1fr 1fr; gap:6px; align-items:end;">
                     <div></div>
                     <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
-                      <div id="ex2-cL-lbl" style="font-size:16px; font-weight:700; color:var(--green); margin-bottom:2px;">0.33</div>
-                      <div style="display:flex; gap:3px; align-items:flex-end;">
-                        <div style="width:24px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                      <div id="ex2-cL-lbl" style="font-size:18px; font-weight:700; color:var(--green); margin-bottom:3px;">0.33</div>
+                      <div style="display:flex; gap:4px; align-items:flex-end;">
+                        <div style="width:38px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex2-cL-beh" style="width:100%; background:var(--gold); transition:height 0.08s;"></div>
                           <div id="ex2-cL-opt" style="width:100%; background:var(--oxford); transition:height 0.08s;"></div>
                         </div>
-                        <div title="Mixed NE σ_2(L)=1/3" style="width:10px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                        <div title="Mixed NE σ_2(L)=1/3" style="width:15px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div style="width:100%; height:33.3%; background:var(--green); opacity:0.75;"></div>
                         </div>
                       </div>
                     </div>
                     <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
-                      <div id="ex2-cR-lbl" style="font-size:16px; font-weight:700; color:var(--green); margin-bottom:2px;">0.67</div>
-                      <div style="display:flex; gap:3px; align-items:flex-end;">
-                        <div style="width:24px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                      <div id="ex2-cR-lbl" style="font-size:18px; font-weight:700; color:var(--green); margin-bottom:3px;">0.67</div>
+                      <div style="display:flex; gap:4px; align-items:flex-end;">
+                        <div style="width:38px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div id="ex2-cR-beh" style="width:100%; background:var(--gold); transition:height 0.08s;"></div>
                           <div id="ex2-cR-opt" style="width:100%; background:var(--oxford); transition:height 0.08s;"></div>
                         </div>
-                        <div title="Mixed NE σ_2(R)=2/3" style="width:10px; height:60px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 3px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
+                        <div title="Mixed NE σ_2(R)=2/3" style="width:15px; height:94px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden;">
                           <div style="width:100%; height:66.7%; background:var(--green); opacity:0.75;"></div>
                         </div>
                       </div>
                     </div>
                   </div>
                   <!-- Row P1 Horizontal Bars -->
-                  <div style="display:grid; grid-template-rows: 26px 1fr 1fr; gap:4px; align-items:center;">
+                  <div style="display:grid; grid-template-rows: 40px 1fr 1fr; gap:6px; align-items:center;">
                     <div></div>
-                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:4px;">
-                      <span id="ex2-rU-lbl" style="font-size:16px; font-weight:700; color:var(--green);">0.33</span>
-                      <div style="display:flex; flex-direction:column; gap:2px; align-items:flex-end;">
-                        <div style="width:66px; height:16px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
+                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                      <span id="ex2-rU-lbl" style="font-size:18px; font-weight:700; color:var(--green);">0.33</span>
+                      <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-end;">
+                        <div style="width:96px; height:24px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 0 0 4px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex2-rU-beh" style="height:100%; background:var(--gold); transition:width 0.08s;"></div>
                           <div id="ex2-rU-opt" style="height:100%; background:var(--oxford); transition:width 0.08s;"></div>
                         </div>
-                        <div title="Mixed NE σ_1(U)=1/3" style="width:66px; height:7px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:2px 0 0 2px; display:flex; justify-content:flex-end; overflow:hidden;">
+                        <div title="Mixed NE σ_1(U)=1/3" style="width:96px; height:10px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div style="height:100%; width:33.3%; background:var(--green); opacity:0.75;"></div>
                         </div>
                       </div>
                     </div>
-                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:4px;">
-                      <span id="ex2-rD-lbl" style="font-size:16px; font-weight:700; color:var(--green);">0.67</span>
-                      <div style="display:flex; flex-direction:column; gap:2px; align-items:flex-end;">
-                        <div style="width:66px; height:16px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
+                    <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+                      <span id="ex2-rD-lbl" style="font-size:18px; font-weight:700; color:var(--green);">0.67</span>
+                      <div style="display:flex; flex-direction:column; gap:3px; align-items:flex-end;">
+                        <div style="width:96px; height:24px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:4px 0 0 4px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div id="ex2-rD-beh" style="height:100%; background:var(--gold); transition:width 0.08s;"></div>
                           <div id="ex2-rD-opt" style="height:100%; background:var(--oxford); transition:width 0.08s;"></div>
                         </div>
-                        <div title="Mixed NE σ_1(D)=2/3" style="width:66px; height:7px; background:#f0f4f8; border:1px solid #d5dfec; border-radius:2px 0 0 2px; display:flex; justify-content:flex-end; overflow:hidden;">
+                        <div title="Mixed NE σ_1(D)=2/3" style="width:96px; height:10px; background:#f0f4f8; border:1px solid #cbd5e1; border-radius:3px 0 0 3px; display:flex; justify-content:flex-end; overflow:hidden;">
                           <div style="height:100%; width:66.7%; background:var(--green); opacity:0.75;"></div>
                         </div>
                       </div>
                     </div>
                   </div>
                   <!-- 2x2 Matrix -->
-                  <div style="display:grid; grid-template-columns: 38px 1fr 1fr; grid-template-rows: 26px 1fr 1fr; gap:4px; font-size:18px;">
+                  <div style="display:grid; grid-template-columns: 52px 1fr 1fr; grid-template-rows: 40px 1fr 1fr; gap:6px; font-size:25px;">
                     <div></div>
-                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$L$</div>
-                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$R$</div>
-                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$U$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$2, 2$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 0$</div>
-                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$D$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 0$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$1, 1$</div>
+                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$L$</div>
+                    <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$R$</div>
+                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$U$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$2, 2$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$0, 0$</div>
+                    <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:4px;">$D$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$0, 0$</div>
+                    <div style="border:2px solid #475569; border-radius:4px; padding:22px 10px; text-align:center; font-weight:700;">$1, 1$</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div class="ctrl-panel" style="padding:14px 18px;">
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Share $\alpha$:</label>
+              <div class="ctrl-panel" style="padding:8px 10px;">
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$\alpha$:</label>
                   <input type="range" id="ex2-alpha" min="0" max="0.90" step="0.01" value="0.40" />
-                  <span class="ctrl-val" id="ex2-alpha-val">0.40</span>
+                  <span class="ctrl-val" id="ex2-alpha-val" style="font-size:14px; min-width:38px;">0.40</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_1(U)$:</label>
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$b_1(U)$:</label>
                   <input type="range" id="ex2-b1" min="0" max="1" step="0.01" value="0.80" />
-                  <span class="ctrl-val" id="ex2-b1-val">0.80</span>
+                  <span class="ctrl-val" id="ex2-b1-val" style="font-size:14px; min-width:38px;">0.80</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_2(L)$:</label>
+                <div class="ctrl-row" style="margin-bottom:4px; gap:6px;">
+                  <label style="min-width:74px; font-size:14px;">$b_2(L)$:</label>
                   <input type="range" id="ex2-b2" min="0" max="1" step="0.01" value="0.80" />
-                  <span class="ctrl-val" id="ex2-b2-val">0.80</span>
+                  <span class="ctrl-val" id="ex2-b2-val" style="font-size:14px; min-width:38px;">0.80</span>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                  <button class="btn-small secondary" onclick="setEx2Preset('baseline')">Paper Baseline</button>
-                  <button class="btn-small secondary" onclick="setEx2Preset('break')">Threshold Break</button>
-                  <button class="btn-small secondary" onclick="setEx2Preset('noise')">Pure Noise</button>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx2Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx2Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" style="font-size:12.5px; padding:3px 7px;" onclick="setEx2Preset('noise')">Pure Noise</button>
                 </div>
               </div>
-              <div id="ex2-readout" style="font-size:18px; margin-top:12px; line-height:1.55; background:#fff; border:2px solid #64748b; border-radius:8px; padding:12px 16px;"></div>
+              <div id="ex2-readout" style="font-size:15px; margin-top:8px; line-height:1.45; background:#fff; border:2px solid #64748b; border-radius:8px; padding:8px 10px;"></div>
             </div>
           </div>
         </div>

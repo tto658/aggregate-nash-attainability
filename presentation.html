@@ -853,7 +853,7 @@
           <span>Example 1: Asymmetric Matching Pennies</span>
         </div>
         <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-45-55" style="align-items:center; gap:20px;">
+          <div class="cols cols-45-55" style="align-items:center; gap:18px; max-width:960px; margin:0 auto;">
             <div>
               <!-- 2x2 Matrix with Attached Bar Charts -->
               <div style="background:#fff; border:1px solid #dce4ef; border-radius:8px; padding:10px 12px; margin-bottom:8px;">
@@ -930,48 +930,48 @@
                     <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$H$</div>
                     <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$T$</div>
                     <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$H$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$1, 0$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 1$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$1, 0$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$0, 1$</div>
                     <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$T$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 1$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;"><span id="ex1-a-cell" class="gd">2.0</span>, $0$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$0, 1$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;"><span id="ex1-a-cell" class="gd">2.0</span>, $0$</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div class="ctrl-panel" style="padding:14px 18px;">
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Asymmetry $a$:</label>
+              <div class="ctrl-panel" style="padding:10px 14px;">
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">Asymmetry $a$:</label>
                   <input type="range" id="ex1-a" min="1" max="5" step="0.1" value="2" />
-                  <span class="ctrl-val" id="ex1-a-val">2.0</span>
+                  <span class="ctrl-val" id="ex1-a-val" style="font-size:16px;">2.0</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Share $\alpha$:</label>
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">Share $\alpha$:</label>
                   <input type="range" id="ex1-alpha" min="0" max="0.90" step="0.01" value="0.30" />
-                  <span class="ctrl-val" id="ex1-alpha-val">0.30</span>
+                  <span class="ctrl-val" id="ex1-alpha-val" style="font-size:16px;">0.30</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_M(H)$:</label>
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">$b_M(H)$:</label>
                   <input type="range" id="ex1-bm" min="0" max="1" step="0.01" value="1.00" />
-                  <span class="ctrl-val" id="ex1-bm-val">1.00</span>
+                  <span class="ctrl-val" id="ex1-bm-val" style="font-size:16px;">1.00</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_X(H)$:</label>
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">$b_X(H)$:</label>
                   <input type="range" id="ex1-bx" min="0" max="1" step="0.01" value="0.50" />
-                  <span class="ctrl-val" id="ex1-bx-val">0.50</span>
+                  <span class="ctrl-val" id="ex1-bx-val" style="font-size:16px;">0.50</span>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                  <button class="btn-small secondary" onclick="setEx1Preset('baseline')">Paper Baseline</button>
-                  <button class="btn-small secondary" onclick="setEx1Preset('break')">Threshold Break</button>
-                  <button class="btn-small secondary" onclick="setEx1Preset('noise')">Pure Noise</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx1Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx1Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx1Preset('noise')">Pure Noise</button>
                 </div>
               </div>
-              <div id="ex1-status" class="status-pill status-ok" style="margin-top:12px; width:100%; box-sizing:border-box; text-align:center; font-size:18px;">
+              <div id="ex1-status" class="status-pill status-ok" style="margin-top:8px; width:100%; box-sizing:border-box; text-align:center; font-size:16px;">
                 NE Survives ($\alpha = 0.30 \le \bar{\alpha} = 0.50$)
               </div>
-              <div id="ex1-readout" style="font-size:18px; color:var(--ink); line-height:1.5; margin-top:6px;"></div>
+              <div id="ex1-readout" style="font-size:16px; color:var(--ink); line-height:1.4; margin-top:4px;"></div>
             </div>
           </div>
         </div>
@@ -986,7 +986,7 @@
           <span>Example 2: Coordination Game</span>
         </div>
         <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-45-55" style="align-items:center; gap:20px;">
+          <div class="cols cols-45-55" style="align-items:center; gap:18px; max-width:960px; margin:0 auto;">
             <div>
               <!-- 2x2 Matrix with Attached Bar Charts -->
               <div style="background:#fff; border:1px solid #dce4ef; border-radius:8px; padding:10px 12px; margin-bottom:8px;">
@@ -1062,40 +1062,40 @@
                     <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$L$</div>
                     <div style="background:var(--oxford); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$R$</div>
                     <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$U$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$2, 2$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 0$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$2, 2$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$0, 0$</div>
                     <div style="background:var(--oxford-light); color:var(--oxford); font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:3px;">$D$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$0, 0$</div>
-                    <div style="border:2px solid #64748b; border-radius:3px; padding:12px 6px; text-align:center; font-weight:600;">$1, 1$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$0, 0$</div>
+                    <div style="border:2px solid #64748b; border-radius:3px; padding:7px 4px; text-align:center; font-weight:600;">$1, 1$</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div class="ctrl-panel" style="padding:14px 18px;">
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">Share $\alpha$:</label>
+              <div class="ctrl-panel" style="padding:10px 14px;">
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">Share $\alpha$:</label>
                   <input type="range" id="ex2-alpha" min="0" max="0.90" step="0.01" value="0.40" />
-                  <span class="ctrl-val" id="ex2-alpha-val">0.40</span>
+                  <span class="ctrl-val" id="ex2-alpha-val" style="font-size:16px;">0.40</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_1(U)$:</label>
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">$b_1(U)$:</label>
                   <input type="range" id="ex2-b1" min="0" max="1" step="0.01" value="0.80" />
-                  <span class="ctrl-val" id="ex2-b1-val">0.80</span>
+                  <span class="ctrl-val" id="ex2-b1-val" style="font-size:16px;">0.80</span>
                 </div>
-                <div class="ctrl-row">
-                  <label style="min-width:115px;">$b_2(L)$:</label>
+                <div class="ctrl-row" style="margin-bottom:5px;">
+                  <label style="min-width:100px; font-size:16px;">$b_2(L)$:</label>
                   <input type="range" id="ex2-b2" min="0" max="1" step="0.01" value="0.80" />
-                  <span class="ctrl-val" id="ex2-b2-val">0.80</span>
+                  <span class="ctrl-val" id="ex2-b2-val" style="font-size:16px;">0.80</span>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                  <button class="btn-small secondary" onclick="setEx2Preset('baseline')">Paper Baseline</button>
-                  <button class="btn-small secondary" onclick="setEx2Preset('break')">Threshold Break</button>
-                  <button class="btn-small secondary" onclick="setEx2Preset('noise')">Pure Noise</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx2Preset('baseline')">Paper Baseline</button>
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx2Preset('break')">Threshold Break</button>
+                  <button class="btn-small secondary" style="font-size:14.5px; padding:4px 9px;" onclick="setEx2Preset('noise')">Pure Noise</button>
                 </div>
               </div>
-              <div id="ex2-readout" style="font-size:18px; margin-top:12px; line-height:1.55; background:#fff; border:2px solid #64748b; border-radius:8px; padding:12px 16px;"></div>
+              <div id="ex2-readout" style="font-size:16px; margin-top:8px; line-height:1.45; background:#fff; border:2px solid #64748b; border-radius:8px; padding:10px 14px;"></div>
             </div>
           </div>
         </div>
@@ -1238,59 +1238,59 @@
         <div class="frame-header">
           <span>Example 3: A New Boundary Equilibrium</span>
         </div>
-        <div class="frame-body top-align" data-prevent-swipe style="padding-top:14px;">
+        <div class="frame-body top-align" data-prevent-swipe style="padding-top:10px; padding-bottom:10px;">
           <div class="cols cols-42-58" style="align-items:start;">
             <!-- Left: Matrix + Sliders + Live Payoffs -->
             <div>
-              <table class="payoff" style="font-size:18px; margin:0 0 8px 0; width:100%;">
+              <table class="payoff" style="font-size:17px; margin:0 0 6px 0; width:100%;">
                 <tr><th></th><th>$L$</th><th>$M$</th><th>$R$</th></tr>
                 <tr><td class="row-hdr">$U$</td><td>$-3, 0$</td><td class="highlight-cell">$0, 3$</td><td>$3, -2$</td></tr>
                 <tr><td class="row-hdr">$C$</td><td>$3, -2$</td><td>$0, -3$</td><td>$-3, 0$</td></tr>
                 <tr><td class="row-hdr">$D$</td><td>$2, 2$</td><td>$1, 0$</td><td>$-3, 2$</td></tr>
               </table>
 
-              <div class="ctrl-panel" style="padding:10px 12px;">
-                <div class="ctrl-row">
+              <div class="ctrl-panel" style="padding:8px 10px;">
+                <div class="ctrl-row" style="margin-bottom:5px;">
                   <label style="min-width:95px;">$\alpha_1$ (P1):</label>
                   <input type="range" id="ex3-a1" min="0" max="0.90" step="0.01" value="0.20" />
                   <span class="ctrl-val" id="ex3-a1-val">0.20</span>
                 </div>
-                <div class="ctrl-row">
+                <div class="ctrl-row" style="margin-bottom:5px;">
                   <label style="min-width:95px;">$\alpha_2$ (P2):</label>
                   <input type="range" id="ex3-a2" min="0" max="0.90" step="0.01" value="0.20" />
                   <span class="ctrl-val" id="ex3-a2-val">0.20</span>
                 </div>
-                <div class="ctrl-row">
+                <div class="ctrl-row" style="margin-bottom:5px;">
                   <label id="ex3-b0-lbl" style="min-width:95px;">b₁(U):</label>
                   <input type="range" id="ex3-b0" min="0" max="1" step="0.01" value="0.80" />
                   <span class="ctrl-val" id="ex3-b0-val">0.80</span>
                 </div>
-                <div class="ctrl-row">
+                <div class="ctrl-row" style="margin-bottom:5px;">
                   <label id="ex3-b1-lbl" style="min-width:95px;">b₁(C):</label>
                   <input type="range" id="ex3-b1" min="0" max="1" step="0.01" value="0.10" />
                   <span class="ctrl-val" id="ex3-b1-val">0.10</span>
                 </div>
-                <div class="ctrl-row">
+                <div class="ctrl-row" style="margin-bottom:4px;">
                   <label id="ex3-b2-lbl" style="min-width:95px;">b₁(D):</label>
                   <input type="range" id="ex3-b2" min="0" max="1" step="0.01" value="0.10" />
                   <span class="ctrl-val" id="ex3-b2-val">0.10</span>
                 </div>
-                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">
                   <button class="btn-small secondary" onclick="setEx3Preset('baseline')">Paper Baseline</button>
                   <button class="btn-small secondary" onclick="setEx3Preset('break')">Threshold Break</button>
                   <button class="btn-small secondary" onclick="setEx3Preset('noise')">Pure Noise</button>
                 </div>
               </div>
 
-              <div id="ex3-status" class="status-pill status-ok" style="width:100%; box-sizing:border-box; text-align:center; font-size:17px; margin:7px 0;">
+              <div id="ex3-status" class="status-pill status-ok" style="width:100%; box-sizing:border-box; text-align:center; font-size:16.5px; margin:5px 0; padding:4px 10px;">
                 Boundary Equilibrium $(U, M)$ Holds!
               </div>
-              <div id="ex3-readout" style="font-size:17.5px; line-height:1.45; background:#fff; border:1px solid #dce4ef; border-radius:6px; padding:10px 12px;"></div>
+              <div id="ex3-readout" style="font-size:16.5px; line-height:1.38; background:#fff; border:2px solid #64748b; border-radius:6px; padding:7px 10px;"></div>
             </div>
 
             <!-- Right: Toggleable 3D Views -->
             <div>
-              <div style="display:flex; gap:8px; margin-bottom:8px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px; margin-bottom:6px; align-items:center; flex-wrap:wrap;">
                 <button class="btn-small secondary active" id="ex3-tab-simplex" onclick="switchEx3View('simplex')">3D Simplex</button>
                 <button class="btn-small secondary" id="ex3-tab-surface" onclick="switchEx3View('surface')">3D Incentive Surface</button>
                 <button class="btn-small secondary" id="ex3-tab-ha" onclick="switchEx3View('ha')">All $H^A$ (2)</button>
@@ -1299,8 +1299,8 @@
                   <button class="btn-small secondary" id="ex3-p2-btn" onclick="switchEx3Player(2)">Player 2</button>
                 </span>
               </div>
-              <div id="plot-ex3" class="plot-box tall" style="height:415px;"></div>
-              <div id="ex3-ha-panel" class="plot-box tall" style="height:415px; display:none; padding:12px 14px; box-sizing:border-box; overflow-y:auto; font-size:17px; line-height:1.42;"></div>
+              <div id="plot-ex3" class="plot-box tall" style="height:375px;"></div>
+              <div id="ex3-ha-panel" class="plot-box tall" style="height:375px; display:none; padding:12px 14px; box-sizing:border-box; overflow-y:auto; font-size:16.5px; line-height:1.4;"></div>
             </div>
           </div>
         </div>

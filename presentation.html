@@ -593,7 +593,7 @@
             <!-- Left: Sliders + 1D Segment -->
             <div>
               <div class="ctrl-panel" style="padding:10px 14px; margin-bottom:10px;">
-                <div class="ox" style="font-size:17px; margin-bottom:6px;">Row Player (Player 1: $U, D$)</div>
+                <div class="ox" style="font-size:17px; margin-bottom:6px;">Row Role (Role 1: $U, D$)</div>
                 <div class="ctrl-row">
                   <label style="min-width:95px;">$\alpha_1$:</label>
                   <input type="range" id="s2a-alpha" min="0" max="1" step="0.01" value="0.25" />
@@ -612,7 +612,7 @@
               </div>
 
               <div class="ctrl-panel" style="padding:10px 14px; margin-bottom:10px;">
-                <div class="gd" style="font-size:17px; margin-bottom:6px;">Column Player (Player 2: $L, R$)</div>
+                <div class="gd" style="font-size:17px; margin-bottom:6px;">Column Role (Role 2: $L, R$)</div>
                 <div class="ctrl-row">
                   <label style="min-width:95px;">$\alpha_2$:</label>
                   <input type="range" id="s2a-alpha2" min="0" max="1" step="0.01" value="0.35" />
@@ -631,7 +631,7 @@
               </div>
 
               <div style="background:#fff; border:1px solid #dce4ef; border-radius:8px; padding:8px 12px;">
-                <div style="font-size:16px; font-weight:600; color:var(--oxford); text-align:center; margin-bottom:2px;">Row Player 1 simplex ($U, D$ only)</div>
+                <div style="font-size:16px; font-weight:600; color:var(--oxford); text-align:center; margin-bottom:2px;">Role 1 simplex ($U, D$ only)</div>
                 <svg id="svg-2action" viewBox="0 0 500 92" style="width:100%; height:92px; display:block;">
                   <line x1="40" y1="48" x2="460" y2="48" stroke="#9aa7b8" stroke-width="2.5" />
                   <line x1="40" y1="41" x2="40" y2="55" stroke="#1e2430" stroke-width="1.8" />
@@ -1295,8 +1295,8 @@
                 <button class="btn-small secondary" id="ex3-tab-surface" onclick="switchEx3View('surface')">3D Incentive Surface</button>
                 <button class="btn-small secondary" id="ex3-tab-ha" onclick="switchEx3View('ha')">All $H^A$ (2)</button>
                 <span id="ex3-player-toggle" style="margin-left:auto; display:inline-flex; gap:4px;">
-                  <button class="btn-small secondary active" id="ex3-p1-btn" onclick="switchEx3Player(1)">Player 1</button>
-                  <button class="btn-small secondary" id="ex3-p2-btn" onclick="switchEx3Player(2)">Player 2</button>
+                  <button class="btn-small secondary active" id="ex3-p1-btn" onclick="switchEx3Player(1)">Role 1</button>
+                  <button class="btn-small secondary" id="ex3-p2-btn" onclick="switchEx3Player(2)">Role 2</button>
                 </span>
               </div>
               <div id="plot-ex3" class="plot-box tall" style="height:375px;"></div>
@@ -2347,7 +2347,7 @@
           uirevision: ex3ViewMode,
           font: { size: 15, color: '#0f172a' },
           margin: { l: 0, r: 0, t: 34, b: 0 },
-          title: { text: `Player ${ex3Player}: x${sub} on ∂D${sub}, b${sub}, and α${sub}b${sub}`, font: { size: 17, color: '#021c47' } },
+          title: { text: `Role ${ex3Player}: x${sub} on ∂D${sub}, b${sub}, and α${sub}b${sub}`, font: { size: 17, color: '#021c47' } },
           legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 12.5, color: '#0f172a' } },
           scene: {
             xaxis: plotlySceneAxis(axTitles[0], [0, 1.12]),

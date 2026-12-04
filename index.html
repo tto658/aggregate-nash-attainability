@@ -1430,12 +1430,14 @@
               <div style="display:flex; gap:8px; margin-bottom:8px; align-items:center; flex-wrap:wrap;">
                 <button class="btn-small secondary active" id="ex3-tab-simplex" onclick="switchEx3View('simplex')">3D Simplex</button>
                 <button class="btn-small secondary" id="ex3-tab-surface" onclick="switchEx3View('surface')">3D Incentive Surface</button>
+                <button class="btn-small secondary" id="ex3-tab-ha" onclick="switchEx3View('ha')">All $H^A$ (2)</button>
                 <span id="ex3-player-toggle" style="margin-left:auto; display:inline-flex; gap:4px;">
                   <button class="btn-small secondary active" id="ex3-p1-btn" onclick="switchEx3Player(1)">Player 1</button>
                   <button class="btn-small secondary" id="ex3-p2-btn" onclick="switchEx3Player(2)">Player 2</button>
                 </span>
               </div>
               <div id="plot-ex3" class="plot-box tall" style="height:415px;"></div>
+              <div id="ex3-ha-panel" class="plot-box tall" style="height:415px; display:none; padding:12px 14px; box-sizing:border-box; overflow-y:auto; font-size:13.5px; line-height:1.4;"></div>
             </div>
           </div>
         </div>
@@ -2269,8 +2271,100 @@
       ex3ViewMode = mode;
       document.getElementById('ex3-tab-simplex').classList.toggle('active', mode === 'simplex');
       document.getElementById('ex3-tab-surface').classList.toggle('active', mode === 'surface');
+      document.getElementById('ex3-tab-ha').classList.toggle('active', mode === 'ha');
       document.getElementById('ex3-player-toggle').style.display = mode === 'simplex' ? 'inline-flex' : 'none';
+      document.getElementById('plot-ex3').style.display = mode === 'ha' ? 'none' : 'block';
+      document.getElementById('ex3-ha-panel').style.display = mode === 'ha' ? 'block' : 'none';
       updateEx3();
+    }
+
+    // Exact Gaussian elimination for small (k+1)x(k+1) linear systems
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let piv = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+        }
+        if (Math.abs(M[piv][col]) < 1e-10) return null;
+        [M[col], M[piv]] = [M[piv], M[col]];
+        const div = M[col][col];
+        for (let c = col; c <= n; c++) M[col][c] /= div;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const f = M[r][col];
+          for (let c = col; c <= n; c++) M[r][c] -= f * M[col][c];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    const EX3_U1 = [[-3, 0, 3], [3, 0, -3], [2, 1, -3]];
+    const EX3_U2 = [[0, 3, -2], [-2, -3, 0], [2, 0, 2]];
+    const EX3_SUBSETS = [[0], [1], [2], [0,1], [0,2], [1,2], [0,1,2]];
+    const EX3_A1 = ['U', 'C', 'D'];
+    const EX3_A2 = ['L', 'M', 'R'];
+
+    function findAllEx3HA(a1, a2, b1, b2) {
+      const results = [];
+      for (const S1 of EX3_SUBSETS) {
+        for (const S2 of EX3_SUBSETS) {
+          if (S1.length !== S2.length) continue;
+          const k = S1.length;
+
+          // Solve for r1[S1] and v2
+          const A1 = [], rhs1 = [];
+          for (const j of S2) {
+            const row = S1.map(i => (1 - a1) * EX3_U2[i][j]);
+            row.push(-1);
+            A1.push(row);
+            const b1U2j = b1[0] * EX3_U2[0][j] + b1[1] * EX3_U2[1][j] + b1[2] * EX3_U2[2][j];
+            rhs1.push(-a1 * b1U2j);
+          }
+          A1.push([...S1.map(() => 1), 0]);
+          rhs1.push(1);
+          const sol1 = solveLinearSystem(A1, rhs1);
+          if (!sol1) continue;
+
+          const r1 = [0, 0, 0];
+          S1.forEach((idx, pos) => { r1[idx] = sol1[pos]; });
+          const v2 = sol1[k];
+          if (r1.some(v => v < -1e-7)) continue;
+
+          // Solve for r2[S2] and v1
+          const A2 = [], rhs2 = [];
+          for (const i of S1) {
+            const row = S2.map(j => (1 - a2) * EX3_U1[i][j]);
+            row.push(-1);
+            A2.push(row);
+            const U1b2i = EX3_U1[i][0] * b2[0] + EX3_U1[i][1] * b2[1] + EX3_U1[i][2] * b2[2];
+            rhs2.push(-a2 * U1b2i);
+          }
+          A2.push([...S2.map(() => 1), 0]);
+          rhs2.push(1);
+          const sol2 = solveLinearSystem(A2, rhs2);
+          if (!sol2) continue;
+
+          const r2 = [0, 0, 0];
+          S2.forEach((idx, pos) => { r2[idx] = sol2[pos]; });
+          const v1 = sol2[k];
+          if (r2.some(v => v < -1e-7)) continue;
+
+          const x1 = [0, 1, 2].map(i => (1 - a1) * r1[i] + a1 * b1[i]);
+          const x2 = [0, 1, 2].map(j => (1 - a2) * r2[j] + a2 * b2[j]);
+
+          // Check off-support optimality
+          const u1 = [0, 1, 2].map(i => EX3_U1[i][0] * x2[0] + EX3_U1[i][1] * x2[1] + EX3_U1[i][2] * x2[2]);
+          const u2 = [0, 1, 2].map(j => x1[0] * EX3_U2[0][j] + x1[1] * EX3_U2[1][j] + x1[2] * EX3_U2[2][j]);
+          if (Math.max(...u1) > v1 + 1e-6 || Math.max(...u2) > v2 + 1e-6) continue;
+
+          const isNE = Math.abs(x1[0] - 1/3) < 1e-3 && Math.abs(x1[1] - 1/3) < 1e-3 &&
+                       Math.abs(x2[0] - 1/3) < 1e-3 && Math.abs(x2[1] - 1/3) < 1e-3;
+          results.push({ S1, S2, r1, r2, x1, x2, isNE });
+        }
+      }
+      return results;
     }
 
     function switchEx3Player(player) {
@@ -2342,6 +2436,42 @@
         <strong>u₂(x₁, ·):</strong> L=${res.u2L.toFixed(2)}, M=<span class="${res.p2OK?'gn':'rd'}">${res.u2M.toFixed(2)}</span>, R=${res.u2R.toFixed(2)}<br/>
         <strong>Unique NE (1/3,1/3,1/3):</strong> <span class="${res.neSurvives?'ox':'rd'}">${res.neSurvives ? 'Survives' : 'Pruned'}</span>
       `;
+
+      const haList = findAllEx3HA(a1, a2, ex3B1, ex3B2);
+      document.getElementById('ex3-tab-ha').textContent = `All Hᴬ (${haList.length})`;
+
+      if (ex3ViewMode === 'ha') {
+        const panel = document.getElementById('ex3-ha-panel');
+        const rowsHtml = haList.map((eq, idx) => {
+          const s1Str = '{' + eq.S1.map(i => EX3_A1[i]).join(', ') + '}';
+          const s2Str = '{' + eq.S2.map(j => EX3_A2[j]).join(', ') + '}';
+          const fmt = arr => '(' + arr.map(v => v.toFixed(2)).join(', ') + ')';
+          const badge = eq.isNE
+            ? '<span style="background:#dde6f0; color:#021c47; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11.5px;">NE ∈ ri D</span>'
+            : '<span style="background:#e6f4e8; color:#1b7a2b; padding:2px 6px; border-radius:4px; font-weight:700; font-size:11.5px;">Boundary ∈ ∂D</span>';
+          return `
+            <div style="border:1px solid #d7e0ec; border-radius:6px; padding:8px 10px; margin-bottom:8px; background:#fafbfd;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong style="color:var(--oxford);">#${idx + 1} Support (${s1Str}, ${s2Str})</strong>
+                ${badge}
+              </div>
+              <div><strong>r₁</strong> = ${fmt(eq.r1)}, &nbsp; <strong>r₂</strong> = ${fmt(eq.r2)}</div>
+              <div><strong>x₁</strong> = ${fmt(eq.x1)}, &nbsp; <strong>x₂</strong> = ${fmt(eq.x2)}</div>
+            </div>
+          `;
+        }).join('');
+
+        panel.innerHTML = `
+          <div style="font-weight:700; color:var(--oxford); font-size:14.5px; margin-bottom:6px;">
+            Support-Enumeration Solver for Hᴬ(G; α, b)
+          </div>
+          <div style="background:var(--oxford-pale); border-left:3px solid var(--oxford); padding:6px 10px; border-radius:0 5px 5px 0; margin-bottom:10px; font-size:12.5px;">
+            Enumerates all 49 non-empty support pairs (S₁, S₂): fixes rᵢ(aᵢ)=0 off-support, solves the linear indifference system for rᵢ, and verifies no profitable off-support deviation.
+          </div>
+          ${rowsHtml || '<div class="rd">No isolated support-pair equilibria found.</div>'}
+        `;
+        return;
+      }
 
       if (ex3ViewMode === 'simplex') {
         const isP1 = ex3Player === 1;

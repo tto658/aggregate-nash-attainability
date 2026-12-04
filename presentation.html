@@ -1104,48 +1104,41 @@
         </aside>
       </section>
 
-      <!-- SLIDE 15: GEOMETRY (INTERACTIVE 3D/2D) -->
+      <!-- SLIDE 15: SETUP FOR PROPOSITION 2 -->
       <section data-chrome="true" data-section="3">
-        <div class="frame-header">
-          <span>Geometry: Relative Interior vs. Relative Boundary</span>
-        </div>
-        <div class="frame-body" data-prevent-swipe>
-          <div class="cols cols-45-55">
-            <div>
-              <ul class="clean-list compact">
-                <li><span class="ox">Aggregate equilibrium set:</span> $H^A(G; \alpha, b)$ is the set of aggregate profiles $x = (1-\alpha)r + \alpha b$ induced by heterogeneous-population equilibria $r$.</li>
-                <li><span class="ox">Aggregate-feasible set:</span> $D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $&gt;$) and boundary $\partial D(\alpha,b)$ ($x_i(a_i) = \alpha_i b_i(a_i) \iff r_i(a_i) = 0$).</li>
-              </ul>
-              <div class="ctrl-panel" style="margin-top:10px;">
-                <div class="ctrl-row">
-                  <label>Share $\alpha_i$:</label>
-                  <input type="range" id="geo-alpha" min="0" max="0.90" step="0.02" value="0.36" />
-                  <span class="ctrl-val" id="geo-alpha-val">0.36</span>
-                </div>
-                <div class="ctrl-row">
-                  <label>$b_i(a_1)$:</label>
-                  <input type="range" id="geo-b1" min="0" max="1" step="0.01" value="0.33" />
-                  <span class="ctrl-val" id="geo-b1-val">0.33</span>
-                </div>
-                <div class="ctrl-row">
-                  <label>$b_i(a_2)$:</label>
-                  <input type="range" id="geo-b2" min="0" max="1" step="0.01" value="0.33" />
-                  <span class="ctrl-val" id="geo-b2-val">0.33</span>
-                </div>
-                <div class="ctrl-row">
-                  <label>$b_i(a_3)$:</label>
-                  <input type="range" id="geo-b3" min="0" max="1" step="0.01" value="0.34" />
-                  <span class="ctrl-val" id="geo-b3-val">0.34</span>
-                </div>
+        <div class="frame-header">Setup for Proposition 2: Feasible Set &amp; Boundary</div>
+        <div class="frame-body">
+          <div class="math-box" style="margin:0 0 12px; padding:12px 18px;">
+            <span class="ox">Aggregate equilibrium set $H^A(G; \alpha, b)$:</span><br/>
+            The set of all aggregate profiles $x = (x_i)_{i \in N}$ with $x_i = (1-\alpha_i)r_i + \alpha_i b_i$ induced by heterogeneous-population equilibria $r$.
+          </div>
+
+          <div class="math-box" style="margin:0 0 16px; padding:12px 18px;">
+            <span class="ox">Aggregate-feasible set $D(\alpha, b)$:</span>
+            <div style="text-align:center; font-size:24px; margin-top:4px;">
+              $D(\alpha, b) = \prod_{i \in N} D_i(\alpha_i, b_i) = \big\{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\;\forall i \in N,\; a_i \in A_i \big\}$
+            </div>
+          </div>
+
+          <div class="cols cols-2" style="gap:20px;">
+            <div class="math-box" style="margin:0; padding:14px 18px;">
+              <div class="ox" style="font-size:21px; margin-bottom:6px;">Relative Interior $\mathrm{ri}\,D(\alpha, b)$</div>
+              <div style="font-size:20px; line-height:1.42;">
+                Every action gets strictly more than its behavioral floor:<br/>
+                $x_i(a_i) &gt; \alpha_i b_i(a_i) \iff r_i(a_i) &gt; 0$ (optimizers use <strong>full support</strong>).
               </div>
             </div>
-            <div>
-              <div id="plot-geo-3d" class="plot-box tall"></div>
+            <div class="gold-box" style="margin:0; padding:14px 18px;">
+              <div class="gd" style="font-size:21px; margin-bottom:6px;">Relative Boundary $\partial D(\alpha, b)$</div>
+              <div style="font-size:20px; line-height:1.42;">
+                At least one action hits its behavioral floor:<br/>
+                $x_i(a_i) = \alpha_i b_i(a_i) \iff r_i(a_i) = 0$ (played <strong>only</strong> by behavioral types).
+              </div>
             </div>
           </div>
         </div>
         <aside class="notes">
-          With 3 actions, Delta(A_i) is a triangle in R^3. Behavioral types push each edge inward by alpha_i b_i(a_i), leaving the smaller shaded triangle D_i(alpha_i, b_i). Inside ri D_i: optimizers play every action. On partial D_i: at least one action hits r_i(a_i) = 0.
+          Before stating Proposition 2, we define H^A(G; alpha, b) and the aggregate-feasible set D(alpha, b). Inside the relative interior ri D, every action exceeds its behavioral floor so optimizers play with full support. On the relative boundary partial D, at least one action hits its floor (r_i(a_i) = 0) and is played exclusively by behavioral types.
         </aside>
       </section>
 
@@ -2051,73 +2044,7 @@
       updateEx2();
     }
 
-    // =========================================================================
-    // INTERACTIVE 6: Geometry Sub-Simplex 3D (Slide 14)
-    // =========================================================================
-    let geoB = [0.33, 0.33, 0.34];
-    function updateGeo3D() {
-      const a = parseFloat(document.getElementById('geo-alpha').value);
-      document.getElementById('geo-alpha-val').textContent = a.toFixed(2);
-      const b = geoB;
-      const D = subSimplexCoords(a, b);
 
-      const data = [
-        {
-          type: 'mesh3d',
-          x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1],
-          i: [0], j: [1], k: [2],
-          color: '#dde6f0', opacity: 0.45, name: 'Δ(Aᵢ)', hoverinfo: 'skip'
-        },
-        {
-          type: 'scatter3d', mode: 'lines+text',
-          x: [1, 0, 0, 1], y: [0, 1, 0, 0], z: [0, 0, 1, 0],
-          line: { color: '#021c47', width: 5 },
-          text: ['a₁', 'a₂', 'a₃', ''], textposition: 'top center',
-          textfont: { color: '#021c47', size: 15 },
-          name: 'Δ(Aᵢ)'
-        },
-        {
-          type: 'mesh3d',
-          x: [D[0][0], D[1][0], D[2][0]],
-          y: [D[0][1], D[1][1], D[2][1]],
-          z: [D[0][2], D[1][2], D[2][2]],
-          i: [0], j: [1], k: [2],
-          color: '#fef3c7', opacity: 0.85, name: 'ri Dᵢ'
-        },
-        {
-          type: 'scatter3d', mode: 'lines',
-          x: [D[0][0], D[1][0], D[2][0], D[0][0]],
-          y: [D[0][1], D[1][1], D[2][1], D[0][1]],
-          z: [D[0][2], D[1][2], D[2][2], D[0][2]],
-          line: { color: '#92400e', width: 5.5 },
-          name: '∂Dᵢ (rᵢ(aₖ)=0)'
-        },
-        ...alphaToSimplexTraces(a, b, D, 'ᵢ', true)
-      ];
-      const layout = {
-        uirevision: 'keep',
-        font: { size: 15, color: '#0f172a' },
-        margin: { l: 0, r: 0, t: 10, b: 0 },
-        legend: { x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 13, color: '#0f172a' } },
-        scene: {
-          xaxis: plotlySceneAxis('x(a₁)', [0, 1.12]),
-          yaxis: plotlySceneAxis('x(a₂)', [0, 1.12]),
-          zaxis: plotlySceneAxis('x(a₃)', [0, 1.12]),
-          camera: { eye: { x: 1.5, y: 1.5, z: 1.15 } },
-          aspectmode: 'cube'
-        }
-      };
-      Plotly.react('plot-geo-3d', data, layout, { displayModeBar: false, responsive: true });
-    }
-    document.getElementById('geo-alpha').addEventListener('input', updateGeo3D);
-    ['geo-b1', 'geo-b2', 'geo-b3'].forEach((id, idx) => {
-      document.getElementById(id).addEventListener('input', () => {
-        geoB = syncSimplexSliders(['geo-b1', 'geo-b2', 'geo-b3'], idx);
-        updateGeo3D();
-      });
-    });
-
-    // =========================================================================
     // INTERACTIVE 7: Example 3 Boundary Equilibrium + 3D Views (Slide 18)
     // =========================================================================
     let ex3ViewMode = 'simplex';
@@ -2519,7 +2446,6 @@
       updateBRFP();
       updateEx1();
       updateEx2();
-      updateGeo3D();
       updateEx3();
     }
   </script>

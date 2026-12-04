@@ -587,7 +587,7 @@
             <div class="gold-box" style="margin:0; padding:14px 18px;">
               <div class="gd" style="font-size:20px; margin-bottom:6px;">Behavioral Types (share $\alpha_i \in [0,1)$)</div>
               <div style="font-size:18px; line-height:1.4;">
-                Play an exogenous, fixed distribution $b_i \in \Delta(A_i)$ (e.g., level-$k$, uniform mixing, focal rules).
+                Play a fixed mixed strategy $b_i \in \Delta(A_i)$ (the probability simplex over $A_i$; e.g., level-$k$, uniform mixing).
               </div>
             </div>
             <div class="math-box" style="margin:0; padding:14px 18px;">
@@ -855,22 +855,6 @@
         </aside>
       </section>
 
-      <!-- SLIDE 10: MATH PRIMER -->
-      <section data-chrome="true" data-section="2">
-        <div class="frame-header">Math Primer: Simplex, Support, &amp; Multilinearity</div>
-        <div class="frame-body">
-          <ul class="clean-list">
-            <li><span class="ox">Probability simplex $\Delta(A_i)$:</span> all mixed strategies over $A_i$ ($s_i(a_i) \ge 0$, $\sum_{a_i} s_i(a_i) = 1$).</li>
-            <li><span class="ox">Support $\mathrm{supp}(s_i)$:</span> the set of actions played with strictly positive probability ($s_i(a_i) > 0$).</li>
-            <li><span class="ox">Multilinearity of $u_i$:</span> $u_i(s_i, x_{-i})$ is linear in $s_i$, so $s_i \in BR_i(x_{-i})$ iff <em>every</em> action in $\mathrm{supp}(s_i)$ is a best response.</li>
-            <li><span class="gd">Why it matters:</span> $\tilde{u}_i(r) = u_i(x(r))$ stays multilinear in $r$ (Nash existence holds), and Prop. 1's $r_i$ is optimal since $\mathrm{supp}(r_i) \subseteq \mathrm{supp}(\sigma_i)$.</li>
-          </ul>
-        </div>
-        <aside class="notes">
-          Quick refresher before the theorems: Delta(A_i) is the probability simplex, supp(s_i) is actions with positive probability, and multilinearity means mixing is a best response iff every action in the support is a best response.
-        </aside>
-      </section>
-
       <!-- SLIDE 11: PROPOSITION 1 -->
       <section data-chrome="true" data-section="3">
         <div class="frame-header">Proposition 1: Aggregate Nash Attainability</div>
@@ -885,7 +869,7 @@
           </div>
           <ul class="clean-list" style="margin-top:8px;">
             <li><span class="ox">Upper bound:</span> $\alpha_i \le \bar{\alpha}_i = \min_{a_i:\, b_i(a_i)>0} \dfrac{\sigma_i(a_i)}{b_i(a_i)}$.</li>
-            <li><span class="gd">Support restriction:</span> $\mathrm{supp}(b_i) \subseteq \mathrm{supp}(\sigma_i)$ when $\alpha_i > 0$ (pure NE is fragile).</li>
+            <li><span class="gd">Support restriction:</span> $\mathrm{supp}(b_i) \subseteq \mathrm{supp}(\sigma_i)$ when $\alpha_i > 0$, where $\mathrm{supp}(s_i) = \{a_i : s_i(a_i) &gt; 0\}$ (pure NE is fragile).</li>
           </ul>
         </div>
         <aside class="notes">
@@ -1154,32 +1138,6 @@
         </aside>
       </section>
 
-      <!-- SLIDE 14: PROPOSITION 2 -->
-      <section data-chrome="true" data-section="3">
-        <div class="frame-header">Proposition 2: Additional Equilibria Are Boundary Equilibria</div>
-        <div class="frame-body">
-          <p style="margin:0 0 6px; font-size:20px; line-height:1.35;"><span class="ox">Aggregate equilibrium set:</span> $H^A(G; \alpha, b)$ is the set of aggregate profiles $x = (1-\alpha)r + \alpha b$ induced by heterogeneous-population equilibria $r$.</p>
-          <p style="margin:0 0 10px; font-size:20px; line-height:1.35;"><span class="ox">Aggregate-feasible set:</span> $D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $&gt;$) and boundary $\partial D(\alpha,b)$.</p>
-          <div class="gold-box" style="padding:12px 18px; margin:4px 0 6px;">
-            <div class="gd" style="font-size:20px; margin-bottom:6px;">Proposition 2 (Additional aggregate equilibria are boundary equilibria):</div>
-            <div style="font-size:19.5px; line-height:1.4;">
-              Restricted to $\mathrm{ri}\,D(\alpha,b)$, the aggregate strategy profiles induced by heterogeneous-population equilibria coincide with the Nash equilibria of the original game:
-              <div style="text-align:center; font-size:22px; margin:6px 0;">
-                $H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b) \quad \Longrightarrow \quad H^A(G; \alpha, b) \setminus \mathrm{NE}(G) \subseteq \partial D(\alpha, b).$
-              </div>
-              Moreover, if $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$, then for every role $i \in N$ and every action $a_i \in A_i$ that is not optimal against $x_{-i}$,
-              <div style="text-align:center; font-size:21px; margin:4px 0;">
-                $x_i(a_i) = \alpha_i b_i(a_i),$
-              </div>
-              so optimizing agents assign it zero probability ($r_i(a_i) = 0$). Since $x \notin \mathrm{NE}(G)$, <span class="gd">at least one</span> such action satisfies $x_i(a_i) = \alpha_i b_i(a_i) &gt; 0$.
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Feasible set D(alpha, b) is the product of those sub-simplices across all roles. Takeaway: any new equilibrium must lie on the boundary partial D(alpha, b), where non-optimal actions are played exclusively by behavioral types (r_i = 0), and at least one such action has positive behavioral mass.
-        </aside>
-      </section>
-
       <!-- SLIDE 15: GEOMETRY (INTERACTIVE 3D/2D) -->
       <section data-chrome="true" data-section="3">
         <div class="frame-header">
@@ -1224,6 +1182,29 @@
         </div>
         <aside class="notes">
           With 3 actions, Delta(A_i) is a triangle in R^3. Behavioral types push each edge inward by alpha_i b_i(a_i), leaving the smaller shaded triangle D_i(alpha_i, b_i). Inside ri D_i: optimizers play every action. On partial D_i: at least one action hits r_i(a_i) = 0.
+        </aside>
+      </section>
+
+      <!-- SLIDE 14: PROPOSITION 2 -->
+      <section data-chrome="true" data-section="3">
+        <div class="frame-header">Proposition 2: Additional Equilibria Are Boundary Equilibria</div>
+        <div class="frame-body">
+          <div class="gold-box" style="text-align:center; padding:16px 20px; margin-bottom:16px;">
+            <div class="gd" style="font-size:21px; margin-bottom:8px;">Proposition 2:</div>
+            <div style="font-size:24px; margin-bottom:6px;">
+              $H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b)$
+            </div>
+            <div style="font-size:22px;">
+              $\Longrightarrow \quad H^A(G; \alpha, b) \setminus \mathrm{NE}(G) \subseteq \partial D(\alpha, b)$
+            </div>
+          </div>
+          <ul class="clean-list">
+            <li><span class="ox">Interior coincidence:</span> Inside $\mathrm{ri}\,D(\alpha,b)$, aggregate equilibria are exactly Nash equilibria.</li>
+            <li><span class="gd">Boundary characterization:</span> For any $x \in H^A \setminus \mathrm{NE}$, every non-optimal action satisfies $x_i(a_i) = \alpha_i b_i(a_i)$ ($r_i(a_i) = 0$), with $\alpha_i b_i(a_i) &gt; 0$ for at least one such action.</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Feasible set D(alpha, b) is the product of those sub-simplices across all roles. Takeaway: any new equilibrium must lie on the boundary partial D(alpha, b), where non-optimal actions are played exclusively by behavioral types (r_i = 0), and at least one such action has positive behavioral mass.
         </aside>
       </section>
 
@@ -1287,7 +1268,7 @@
           <ul class="clean-list">
             <li><span class="ox">1. Start in the interior:</span> Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) &gt; \alpha_i b_i(a_i)$ for all $i, a_i$.</li>
             <li><span class="ox">2. Full support of $r_i$:</span> $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} &gt; 0$ for <em>every</em> action $a_i \in A_i$.</li>
-            <li><span class="ox">3. Multilinearity:</span> Since $r_i \in BR_i(x_{-i})$ has full support, <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
+            <li><span class="ox">3. Multilinearity:</span> $u_i(\cdot, x_{-i})$ is linear in own strategy, so full-support $r_i \in BR_i(x_{-i})$ implies <em>every</em> pure action in $A_i$ is optimal against $x_{-i}$.</li>
             <li><span class="gd">4. Conclusion:</span> $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.</li>
           </ul>
         </div>

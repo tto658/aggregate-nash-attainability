@@ -1,0 +1,726 @@
+\documentclass[aspectratio=169]{beamer}
+% 1610, 149, 54, 43, 32
+
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+
+\usepackage{fontspec}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\usefonttheme{professionalfonts}
+
+\usepackage{tikz, pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{colortbl}
+
+\definecolor{OxfordBlue}{RGB}{2,28,71}
+\definecolor{LightOxford}{RGB}{221,230,240}
+\definecolor{WarmGold}{RGB}{135,100,40}
+
+\setbeamercolor{page number in head/foot}{fg=OxfordBlue,bg=LightOxford}
+\setbeamerfont{page number in head/foot}{size=\small}
+
+\newif\ifshowcheatsheet
+\showcheatsheettrue
+
+\makeatletter
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[
+        wd=\beamer@sidebarwidth
+      ]{sidebar}%
+      \parbox[c][5.2ex][c]{\beamer@sidebarwidth}{\mbox{}}%
+    \end{beamercolorbox}%
+    \ifshowcheatsheet%
+      \begin{beamercolorbox}[
+          wd=\dimexpr\paperwidth-\beamer@sidebarwidth\relax,
+          leftskip=1.5em,rightskip=1.5em
+        ]{page number in head/foot}%
+        \parbox[c][5.2ex][c]{\dimexpr\paperwidth-\beamer@sidebarwidth-3em\relax}{%
+          {\scriptsize\textbf{Notation:}\; $\alpha_i$: beh.\ share \;\textbar\; $b_i$: beh.\ play \;\textbar\; $r_i$: optimizer play \;\textbar\; $x_i=(1-\alpha_i)r_i+\alpha_i b_i$: aggregate}%
+          \hfill%
+          {\usebeamerfont{page number in head/foot}\insertframenumber{} / \inserttotalframenumber}%
+        }%
+      \end{beamercolorbox}%
+    \fi%
+  }%
+}
+\makeatother
+
+\usepackage[backend=biber,
+style=authoryear,
+natbib=true,
+uniquename=false,
+maxcitenames=2,
+maxbibnames=99,
+dashed=false,
+doi=false,
+url=false,
+isbn=false]{biblatex}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+
+\addbibresource{ref.bib}
+
+\usetheme{Berkeley}
+
+\setbeamercolor{structure}{fg=OxfordBlue}
+\setbeamercolor{sidebar canvas}{bg=LightOxford}
+
+\setbeamercolor{palette primary}{bg=OxfordBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=OxfordBlue!80, fg=white}
+\setbeamercolor{palette tertiary}{bg=OxfordBlue!60, fg=white}
+
+\setbeamercolor{frametitle}{fg=white, bg=OxfordBlue}
+
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=WarmGold}
+
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{siunitx}
+\sisetup{
+  detect-all,
+  output-decimal-marker = {.}
+}
+
+\AtBeginSection[]{
+  \begingroup
+  \showcheatsheetfalse
+  \begin{frame}{}
+    \tableofcontents[currentsection]
+  \end{frame}
+  \endgroup
+}
+
+\title[Aggregate Nash Attainability]{Aggregate Nash Attainability and Boundary Equilibria under Behavioral Heterogeneity}
+\subtitle{Philipp K{\"u}lpmann, Wieland M{\"u}ller, \& Alexander K. Wagner (2026)}
+\author{Your Name(s)}
+\institute[Corvinus]{Behavioral Economics --- Corvinus University of Budapest}
+\date{November 2026}
+
+\begin{document}
+
+\begingroup
+\showcheatsheetfalse
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node at (current page.center) {%
+      \parbox{0.84\paperwidth}{\titlepage}%
+    };
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Overview}
+  \tableofcontents
+\end{frame}
+\endgroup
+
+%--------------------------------------------------
+\section{Introduction \& Motivation}
+%--------------------------------------------------
+
+\begin{frame}{Motivation \& Research Question}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Two views of mixed Nash equilibrium:}}
+          individual randomization vs.\ \textcolor{WarmGold}{mass-action aggregate play} \parencite{nash1950noncooperative}.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Real populations are heterogeneous:}}
+          behavioral types (e.g.\ level-$k$, uniform mixers) coexist with optimizers \parencite{nagel1995unraveling,camerer2004cognitive}.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Core question:}}
+          When can optimizing agents compensate so aggregate play still matches Nash equilibrium, and what new equilibria can arise?
+\end{itemize}
+\end{frame}
+
+\begingroup
+\showcheatsheetfalse
+\begin{frame}{Main Findings \& Contribution}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Survival condition (Proposition 1):}}
+          A Nash equilibrium $\sigma$ survives iff behavioral mass never exceeds $\sigma_i(a_i)$ for any role or action.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{New equilibria (Proposition 2):}}
+          Any additional aggregate equilibrium must lie on the \textcolor{WarmGold}{boundary} of the feasible set, sustained by behavioral play.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Contribution:}}
+          Generalizes compensated equilibrium \parencite{alcocer2020naive} to arbitrary finite games, arbitrary behavioral distributions, and all of $\mathrm{NE}(G)$.
+\end{itemize}
+\end{frame}
+\endgroup
+
+%--------------------------------------------------
+\section{Model}
+%--------------------------------------------------
+
+\begin{frame}{Heterogeneous-Population Setup}
+\begin{itemize}
+    \item Finite normal-form game $G = (N, (A_i)_{i \in N}, (u_i)_{i \in N})$.
+    \medskip
+    \item In role $i$, a fraction $\alpha_i \in [0,1)$ is \textcolor{WarmGold}{behavioral} (exogenous $b_i \in \Delta(A_i)$) and $1-\alpha_i$ \textcolor{OxfordBlue}{optimizes} ($r_i \in \Delta(A_i)$).
+\end{itemize}
+
+\medskip
+\textbf{\textcolor{OxfordBlue}{Aggregate action distribution in population $i$:}}
+\[
+    x_i = (1 - \alpha_i) r_i + \alpha_i b_i
+\]
+
+\begin{itemize}
+    \item Multiple behavioral types in role $i$ collapse into a single aggregate component $\alpha_i b_i = \sum_k \alpha_i^k b_i^k$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Visualizing Aggregate Play: Two Actions}
+    \centering
+    \small Each click increases the behavioral share ($\alpha_i$):
+
+    \vspace{0.45cm}
+    \begin{tikzpicture}[scale=0.92]
+        % Parameters: r_i = 0.2, b_i = 0.85
+        \def\rval{2.0}
+        \def\bval{8.5}
+
+        % Base interval [0,1]
+        \draw[thick, gray!60] (0,0) -- (10,0);
+        \foreach \x/\lbl in {0/0, 5/0.5, 10/1} {
+            \draw[thick] (\x, 0.15) -- (\x, -0.15) node[below=4pt] {\lbl};
+        }
+        \node[left=6pt, font=\small] at (0,0) {$a_2=1$};
+        \node[right=6pt, font=\small] at (10,0) {$a_1=1$};
+
+        % Fixed points r_i and b_i
+        \fill[OxfordBlue] (\rval,0) circle (3.5pt) node[above=8pt, OxfordBlue] {$r_i$};
+        \fill[WarmGold] (\bval,0) circle (3.5pt) node[above=8pt, WarmGold] {$b_i$};
+
+        % Feasible convex combinations
+        \draw[very thick, OxfordBlue!55] (\rval,0) -- (\bval,0);
+
+        % Overlays for alpha_i (1 to 5)
+        \foreach \step/\alpha/\desc in {
+            1/0.00/{Limit: $\alpha_i \to 0$ (pure rationality, $x_i = r_i$)},
+            2/0.25/{$\alpha_i = 0.25$ (optimizers dominate)},
+            3/0.50/{$\alpha_i = 0.50$ (equal shares)},
+            4/0.75/{$\alpha_i = 0.75$ (behavioral types dominate)},
+            5/1.00/{Limit: $\alpha_i \to 1$ (fully rigid behavior, $x_i = b_i$)}
+        }{
+            \only<\step>{
+                \pgfmathsetmacro{\xval}{(1-\alpha)*\rval + \alpha*\bval}
+                \fill[green!55!black] (\xval,0) circle (4.5pt);
+                \node[below=18pt, green!50!black, font=\bfseries] at (\xval,0) {$x_i$};
+
+                % Bottom slider
+                \draw[thick, gray] (2,-2.1) -- (8,-2.1);
+                \draw[fill=WarmGold] ({2 + \alpha*6}, -2.1) circle (4pt);
+                \node[left, font=\small] at (2,-2.1) {$\alpha_i = 0$};
+                \node[right, font=\small] at (8,-2.1) {$\alpha_i = 1$};
+                \node[below=8pt, align=center, font=\small] at (5,-2.1) {\textbf{\desc}};
+            }
+        }
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Three Actions: 2D Simplex Embedded in $\mathbb{R}^3$}
+    \begin{columns}[c]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \begin{axis}[
+                    width=6.0cm,
+                    height=5.4cm,
+                    view={125}{25},
+                    axis lines=center,
+                    axis line style={->, >=Stealth, thick, gray!80},
+                    xlabel={$p_1$},
+                    ylabel={$p_2$},
+                    zlabel={$p_3$},
+                    every axis x label/.style={at={(ticklabel* cs:1.02)}, anchor=north east},
+                    every axis y label/.style={at={(ticklabel* cs:1.02)}, anchor=north west},
+                    every axis z label/.style={at={(ticklabel* cs:1.02)}, anchor=south},
+                    xmin=0, xmax=1.48,
+                    ymin=0, ymax=1.48,
+                    zmin=0, zmax=1.38,
+                    xtick={1}, ytick={1}, ztick={1},
+                    xticklabels={1}, yticklabels={1}, zticklabels={1},
+                    enlargelimits=false,
+                    clip=false
+                ]
+                    % 2D simplex embedded in R^3 (p1 + p2 + p3 = 1)
+                    \addplot3[
+                        fill=LightOxford,
+                        fill opacity=0.75,
+                        draw=OxfordBlue,
+                        very thick
+                    ] coordinates {
+                        (1,0,0) (0,1,0) (0,0,1) (1,0,0)
+                    };
+
+                    % Pure-strategy vertices
+                    \addplot3[only marks, mark=*, mark size=1.8pt, OxfordBlue] coordinates {
+                        (1,0,0) (0,1,0) (0,0,1)
+                    };
+                    \node[above left=4pt, font=\scriptsize, OxfordBlue] at (axis cs:1,0,0) {$a_1=(1,0,0)$};
+                    \node[above right=4pt, font=\scriptsize, OxfordBlue] at (axis cs:0,1,0) {$a_2=(0,1,0)$};
+                    \node[right=5pt, font=\scriptsize, OxfordBlue] at (axis cs:0,0,1) {$a_3=(0,0,1)$};
+
+                    % Fixed r_i and b_i on the simplex plane
+                    \coordinate (R) at (axis cs:0.7, 0.2, 0.1);
+                    \coordinate (B) at (axis cs:0.1, 0.2, 0.7);
+
+                    % Dotted projections onto p1-p2 plane for 3D depth
+                    \draw[dotted, gray] (R) -- (axis cs:0.7, 0.2, 0);
+                    \draw[dotted, gray] (B) -- (axis cs:0.1, 0.2, 0);
+
+                    % Convex-combination segment on the simplex
+                    \draw[very thick, dashed, OxfordBlue!60] (R) -- (B);
+
+                    \fill[OxfordBlue] (R) circle (2.2pt) node[left, font=\footnotesize\bfseries, OxfordBlue] {$r_i$};
+                    \fill[WarmGold] (B) circle (2.2pt) node[above left, font=\footnotesize\bfseries, WarmGold] {$b_i$};
+
+                    % Stepped x_i point (overlays 1 to 5)
+                    \only<1>{
+                        \coordinate (X) at (axis cs:0.7, 0.2, 0.1);
+                        \draw[dashed, green!55!black] (X) -- (axis cs:0.7, 0.2, 0);
+                        \fill[green!55!black] (X) circle (2.8pt);
+                        \node[right=3pt, green!50!black, font=\footnotesize\bfseries] at (X) {$x_i$};
+                    }
+                    \only<2>{
+                        \coordinate (X) at (axis cs:0.55, 0.2, 0.25);
+                        \draw[dashed, green!55!black] (X) -- (axis cs:0.55, 0.2, 0);
+                        \fill[green!55!black] (X) circle (2.8pt);
+                        \node[right=3pt, green!50!black, font=\footnotesize\bfseries] at (X) {$x_i$};
+                    }
+                    \only<3>{
+                        \coordinate (X) at (axis cs:0.4, 0.2, 0.4);
+                        \draw[dashed, green!55!black] (X) -- (axis cs:0.4, 0.2, 0);
+                        \fill[green!55!black] (X) circle (2.8pt);
+                        \node[right=3pt, green!50!black, font=\footnotesize\bfseries] at (X) {$x_i$};
+                    }
+                    \only<4>{
+                        \coordinate (X) at (axis cs:0.25, 0.2, 0.55);
+                        \draw[dashed, green!55!black] (X) -- (axis cs:0.25, 0.2, 0);
+                        \fill[green!55!black] (X) circle (2.8pt);
+                        \node[right=3pt, green!50!black, font=\footnotesize\bfseries] at (X) {$x_i$};
+                    }
+                    \only<5>{
+                        \coordinate (X) at (axis cs:0.1, 0.2, 0.7);
+                        \draw[dashed, green!55!black] (X) -- (axis cs:0.1, 0.2, 0);
+                        \fill[green!55!black] (X) circle (2.8pt);
+                        \node[right=3pt, green!50!black, font=\footnotesize\bfseries] at (X) {$x_i$};
+                    }
+                \end{axis}
+            \end{tikzpicture}
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+            \textbf{\textcolor{OxfordBlue}{Why this shape?}}
+            \begin{itemize}
+                \item 3 actions give coordinates $(p_1, p_2, p_3) \in \mathbb{R}^3_{\ge 0}$.
+                \item $p_1 + p_2 + p_3 = 1$ cuts out a flat 2D triangle (empty 3D interior).
+                \item $x_i$ moves along the segment from $r_i$ to $b_i$ on this plane.
+            \end{itemize}
+
+            \vspace{0.35cm}
+            \begin{tikzpicture}
+                \foreach \step/\alpha/\lbl in {
+                    1/0.00/{$\alpha_i \to 0$: Pure rationality ($x_i = r_i$)},
+                    2/0.25/{$\alpha_i = 0.25$: Small noise},
+                    3/0.50/{$\alpha_i = 0.50$: Equal shares},
+                    4/0.75/{$\alpha_i = 0.75$: Strong rigidity},
+                    5/1.00/{$\alpha_i \to 1$: Full rigidity ($x_i = b_i$)}
+                }{
+                    \only<\step>{
+                        \draw[thick, gray] (0,0) -- (3.6,0);
+                        \draw[fill=WarmGold] ({\alpha*3.6}, 0) circle (3.5pt);
+                        \node[above=4pt, font=\scriptsize] at (0,0) {$0$};
+                        \node[above=4pt, font=\scriptsize] at (3.6,0) {$1$};
+                        \node[below=10pt, align=left, text width=4.0cm, font=\small] at (1.8,0) {\textbf{\lbl}};
+                    }
+                }
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Equilibrium \& Aggregate Attainability}
+\textbf{\textcolor{OxfordBlue}{Definition 1 (Heterogeneous-population equilibrium):}}
+A profile $r = (r_i)_{i \in N}$ such that for every $i \in N$,
+\[
+    r_i \in BR_i(x_{-i}), \qquad x_i = (1 - \alpha_i) r_i + \alpha_i b_i
+\]
+\begin{itemize}
+    \item Always exists by Nash's existence theorem \parencite{nash1950equilibrium}.
+\end{itemize}
+
+\medskip
+\textbf{\textcolor{WarmGold}{Definition 2 (Aggregate attainability):}}
+$\sigma \in \mathrm{NE}(G)$ is \emph{aggregate-attainable} if some heterogeneous-population equilibrium $r$ satisfies $(1-\alpha_i)r_i + \alpha_i b_i = \sigma_i$ for all $i$.
+\end{frame}
+
+\begin{frame}{Visualizing Equilibrium: Best-Response Fixed Point}
+    \begin{columns}[c]
+        \begin{column}{0.54\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=3.7]
+                % Axes on [0,1] x [0,1]
+                \draw[thick, ->, >=Stealth] (0,0) -- (1.12,0) node[right, font=\scriptsize] {$r_2$};
+                \draw[thick, ->, >=Stealth] (0,0) -- (0,1.12) node[above, font=\scriptsize] {$r_1$};
+
+                % Ticks
+                \draw (0,1) -- (-0.025,1) node[left, font=\scriptsize] {$1$};
+                \draw (1,0) -- (1,-0.025) node[below, font=\scriptsize] {$1$};
+                \node[below left, font=\scriptsize] at (0,0) {$0$};
+
+                % [0,1] x [0,1] square
+                \fill[LightOxford!45] (0,0) rectangle (1,1);
+                \draw[dashed, gray] (0,1) -- (1,1) -- (1,0);
+
+                % Player 1 best-response curve: y = 1 - 0.6x - 0.2sin(180x)
+                \draw[OxfordBlue, very thick] plot[smooth, domain=0:1, samples=40] (\x, {1.0 - 0.6*\x - 0.2*sin(\x*180)});
+                \node[OxfordBlue, above right, font=\scriptsize\bfseries] at (0.12, 0.86) {$BR_1(r_2)$};
+
+                % Player 2 best-response curve: x = 1 - 0.6y - 0.2sin(180y)
+                \draw[WarmGold, very thick] plot[smooth, domain=0:1, samples=40] ({1.0 - 0.6*\x - 0.2*sin(\x*180)}, \x);
+                \node[WarmGold, above right, font=\scriptsize\bfseries] at (0.64, 0.22) {$BR_2(r_1)$};
+
+                % Exact intersection at (0.5, 0.5)
+                \fill[green!50!black] (0.5, 0.5) circle (1.4pt);
+                \node[above right, font=\scriptsize\bfseries, green!45!black] at (0.5, 0.5) {Equilibrium $(r_1^*, r_2^*)$};
+
+                % Projections to axes
+                \draw[dotted, black!70] (0.5, 0.5) -- (0.5, 0) node[below, font=\scriptsize] {$r_2^*$};
+                \draw[dotted, black!70] (0.5, 0.5) -- (0, 0.5) node[left, font=\scriptsize] {$r_1^*$};
+            \end{tikzpicture}
+        \end{column}
+
+        \begin{column}{0.44\textwidth}
+            \small
+            \textbf{\textcolor{OxfordBlue}{Why must they intersect?}}
+            \begin{itemize}
+                \item \textbf{\textcolor{OxfordBlue}{Closed domain:}} Optimizer strategies $(r_1, r_2)$ live in $[0,1]^2$.
+                \item \textbf{\textcolor{OxfordBlue}{Upper hemicontinuity:}} Payoffs $\tilde{u}_i(r)$ are continuous in $r$, so best responses have no gaps.
+                \item \textbf{\textcolor{WarmGold}{Fixed-point property:}} By Kakutani/Nash, the curves must cross at some $(r_1^*, r_2^*)$---a heterogeneous-population equilibrium.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Math Primer: Simplex, Support, \& Multilinearity}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Probability simplex $\Delta(A_i)$:}}
+          all mixed strategies over $A_i$ ($s_i(a_i) \ge 0$, $\sum_{a_i} s_i(a_i) = 1$).
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Support $\mathrm{supp}(s_i)$:}}
+          the set of actions played with strictly positive probability ($s_i(a_i) > 0$).
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Multilinearity of $u_i$:}}
+          $u_i(s_i, x_{-i})$ is linear in $s_i$, so $s_i \in BR_i(x_{-i})$ iff \emph{every} action in $\mathrm{supp}(s_i)$ is a best response.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Why it matters:}}
+          $\tilde{u}_i(r) = u_i(x(r))$ stays multilinear in $r$ (Nash existence holds), and Prop.\ 1's $r_i$ is optimal since $\mathrm{supp}(r_i) \subseteq \mathrm{supp}(\sigma_i)$.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\section{Main Results \& Examples}
+%--------------------------------------------------
+
+\begin{frame}{Proposition 1: Aggregate Nash Attainability}
+\textbf{\textcolor{OxfordBlue}{Proposition 1:}} $\sigma \in \mathrm{NE}(G)$ is aggregate-attainable iff for every role $i$ and action $a_i \in A_i$,
+\[
+    \alpha_i b_i(a_i) \le \sigma_i(a_i)
+\]
+
+\textbf{\textcolor{WarmGold}{Implied compensating strategy:}}
+\[
+    r_i(a_i) = \frac{\sigma_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i}
+\]
+
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Upper bound:}} $\alpha_i \le \bar{\alpha}_i = \min_{a_i:\, b_i(a_i)>0} \frac{\sigma_i(a_i)}{b_i(a_i)}$.
+    \item \textbf{\textcolor{WarmGold}{Support restriction:}} $\mathrm{supp}(b_i) \subseteq \mathrm{supp}(\sigma_i)$ when $\alpha_i > 0$ (pure NE is fragile).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example 1: Asymmetric Matching Pennies}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\textbf{\textcolor{OxfordBlue}{Payoff matrix ($a > 1$):}}
+\[
+\begin{array}{c|cc}
+ & H & T \\
+\hline
+H & 1, 0 & 0, 1 \\
+T & 0, 1 & a, 0
+\end{array}
+\]
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Unique NE:}}
+          $\sigma_M(H)=\frac{1}{2}$, $\sigma_X(H)=\frac{a}{a+1}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\textbf{\textcolor{WarmGold}{Behavioral play \& survival:}}
+\begin{itemize}
+    \item Behavioral Matchers always play $H$ ($b_M(H)=1$); behavioral Mismatchers mix uniformly ($b_X(H)=\frac{1}{2}$).
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Optimizers:}}
+          $r_M(H)=\frac{\frac{1}{2}-\alpha}{1-\alpha}$,\quad $r_X(H)=\frac{\frac{a}{a+1}-\frac{\alpha}{2}}{1-\alpha}$.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Attainability condition:}}
+          $\alpha \le \min\!\left\{\frac{1}{2},\, \frac{2}{a+1}\right\}$.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Example 2: Coordination Game}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\textbf{\textcolor{OxfordBlue}{2$\times$2 Coordination Game:}}
+\[
+\begin{array}{c|cc}
+ & L & R \\
+\hline
+U & 2, 2 & 0, 0 \\
+D & 0, 0 & 1, 1
+\end{array}
+\]
+\begin{itemize}
+    \item Pure NE: $(U,L)$ and $(D,R)$.
+    \item Mixed NE $\sigma^{\mathrm{mix}}$: $\sigma^{\mathrm{mix}}_1(U)=\sigma^{\mathrm{mix}}_2(L)=\frac{1}{3}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\textbf{\textcolor{WarmGold}{Pruning pure NE ($\alpha = 0.4$):}}
+\begin{itemize}
+    \item Behavioral play favors $(U,L)$: $b_1(U)=b_2(L)=0.8$, $b_1(D)=b_2(R)=0.2$.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Pure NE eliminated:}}
+          $0.4 \times 0.2 = 0.08 > 0$ kills $(U,L)$; $0.4 \times 0.8 = 0.32 > 0$ kills $(D,R)$.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Mixed NE survives:}}
+          $0.32 < \frac{1}{3}$ and $0.08 < \frac{2}{3}$.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Geometry: Relative Interior vs.\ Relative Boundary}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Why ``relative''?}}
+          $\Delta(A_i)$ lives in $\mathbb{R}^{|A_i|}$ with $\sum x_i(a_i) = 1$, so interior/boundary are taken \emph{within} the simplex.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Relative interior $\mathrm{ri}\,D_i$:}}
+          every action gets strictly more than its behavioral floor ($x_i(a_i) > \alpha_i b_i(a_i)$).
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Relative boundary $\partial D_i$:}}
+          at least one action hits its floor ($x_i(a_i) = \alpha_i b_i(a_i) \iff r_i(a_i) = 0$).
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+    % Outer simplex Delta(A_i)
+    \coordinate (A1) at (0, 3.4);
+    \coordinate (A2) at (-2.0, 0);
+    \coordinate (A3) at (2.0, 0);
+    \draw[thick, OxfordBlue] (A1) -- (A2) -- (A3) -- cycle;
+    \node[above, font=\small, OxfordBlue] at (A1) {$a_1$};
+    \node[below left, font=\small, OxfordBlue] at (A2) {$a_2$};
+    \node[below right, font=\small, OxfordBlue] at (A3) {$a_3$};
+    \node[right, font=\footnotesize, OxfordBlue] at (1.15, 2.3) {$\Delta(A_i)$};
+
+    % Inner aggregate-feasible sub-simplex D_i(alpha_i, b_i)
+    \coordinate (B1) at (0, 2.45);
+    \coordinate (B2) at (-1.15, 0.50);
+    \coordinate (B3) at (1.15, 0.50);
+    \fill[LightOxford] (B1) -- (B2) -- (B3) -- cycle;
+    \draw[very thick, WarmGold] (B1) -- (B2) -- (B3) -- cycle;
+
+    \node[font=\footnotesize, OxfordBlue] at (0, 1.25) {$\mathrm{ri}\,D_i$};
+    \node[below, font=\footnotesize, WarmGold] at (0, 0.45) {$\partial D_i$ ($r_i(a_1)=0$)};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proposition 2: New Equilibria Lie on the Boundary}
+\textbf{\textcolor{OxfordBlue}{Aggregate-feasible set:}}
+$D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $>$) and boundary $\partial D(\alpha,b)$.
+
+\medskip
+\textbf{\textcolor{WarmGold}{Proposition 2:}}
+\[
+    H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b)
+\]
+\begin{itemize}
+    \item Any new equilibrium $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$ lies on $\partial D(\alpha,b)$.
+    \item Non-optimal actions are played \textcolor{WarmGold}{exclusively by behavioral types}: $r_i(a_i) = 0$ and $x_i(a_i) = \alpha_i b_i(a_i) > 0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Visualizing Proposition 2: Set-Theoretic View}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92]
+    % Outer space Delta
+    \draw[thick, gray!60, rounded corners=6pt] (-3.2,-2.25) rectangle (3.2,2.25);
+    \node[anchor=north west, font=\scriptsize, gray!80!black] at (-3.1,2.15) {Strategy profiles $\prod_i \Delta(A_i)$};
+
+    % D(alpha,b) outer region (boundary ring = WarmGold)
+    \fill[WarmGold!18] (0.35, 0) ellipse (2.55cm and 1.80cm);
+    \draw[very thick, WarmGold] (0.35, 0) ellipse (2.55cm and 1.80cm);
+    \node[font=\scriptsize\bfseries, WarmGold] at (2.15, 1.35) {$\partial D(\alpha,b)$};
+
+    % ri D(alpha,b) inner region
+    \fill[white] (0.35, 0) ellipse (1.75cm and 1.15cm);
+    \fill[LightOxford!35] (0.35, 0) ellipse (1.75cm and 1.15cm);
+    \draw[dashed, thick, OxfordBlue!70] (0.35, 0) ellipse (1.75cm and 1.15cm);
+    \node[font=\scriptsize\bfseries, OxfordBlue] at (0.35, -0.88) {$\mathrm{ri}\,D(\alpha,b)$};
+
+    % NE(G) circle (extends outside D on the left)
+    \begin{scope}
+        \clip (0.35, 0) ellipse (1.75cm and 1.15cm);
+        \fill[OxfordBlue!22] (-0.55, 0.08) ellipse (1.75cm and 0.92cm);
+    \end{scope}
+    \draw[very thick, OxfordBlue] (-0.55, 0.08) ellipse (1.75cm and 0.92cm);
+    \node[font=\scriptsize\bfseries, OxfordBlue] at (-2.45, 0.95) {$\mathrm{NE}(G)$};
+
+    % H^A(G;alpha,b) = (NE \cap ri D) plus boundary lobe in \partial D
+    \begin{scope}
+        \clip (0.35, 0) ellipse (2.55cm and 1.80cm);
+        \fill[green!55!black, opacity=0.22] (1.65, 0.08) ellipse (1.05cm and 0.85cm);
+    \end{scope}
+    \draw[very thick, green!50!black] (1.55, 0.08) ellipse (1.10cm and 0.88cm);
+    \node[font=\scriptsize\bfseries, green!45!black] at (2.10, -1.02) {$H^A(G;\alpha,b)$};
+
+    % Region annotations
+    \node[font=\tiny\bfseries, OxfordBlue, align=center] at (-1.75, 0.08) {Pruned\\[-1pt]NE};
+    \node[font=\tiny\bfseries, OxfordBlue, align=center] at (0.15, 0.12) {$H^A \cap \mathrm{ri}\,D$\\[-1pt]$= \mathrm{NE} \cap \mathrm{ri}\,D$};
+    \node[font=\tiny\bfseries, green!40!black, align=center] at (2.28, 0.08) {New\\[-1pt]eq.};
+\end{tikzpicture}
+\end{column}
+
+\begin{column}{0.42\textwidth}
+\small
+\textbf{\textcolor{OxfordBlue}{Three regions in the diagram:}}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Pruned NE}} ($\mathrm{NE} \setminus D$):\\
+          Violates $\alpha_i b_i \le \sigma_i$ (Prop.\ 1).
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Interior coincidence:}}\\
+          Inside $\mathrm{ri}\,D(\alpha,b)$, $H^A$ and $\mathrm{NE}$ are \emph{identical}.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{New equilibria}} ($H^A \setminus \mathrm{NE}$):\\
+          Can \emph{only} appear in the boundary ring $\partial D(\alpha,b)$.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proof Intuition: Why Interior Equilibria Are Nash}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{1. Start in the interior:}}
+          Suppose $x \in H^A(G;\alpha,b) \cap \mathrm{ri}\,D(\alpha,b)$, so $x_i(a_i) > \alpha_i b_i(a_i)$ for all $i, a_i$.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{2. Full support of $r_i$:}}
+          $r_i(a_i) = \dfrac{x_i(a_i) - \alpha_i b_i(a_i)}{1 - \alpha_i} > 0$ for \emph{every} action $a_i \in A_i$.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{3. Multilinearity:}}
+          Since $r_i \in BR_i(x_{-i})$ has full support, \emph{every} pure action in $A_i$ is optimal against $x_{-i}$.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{4. Conclusion:}}
+          $x_i \in BR_i(x_{-i})$ for every role $i \implies x \in \mathrm{NE}(G)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example: A New Boundary Equilibrium}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\textbf{\textcolor{OxfordBlue}{3$\times$3 Game (Example 3):}}
+\[
+\begin{array}{c|ccc}
+ & L & M & R \\
+\hline
+U & -3,0 & 0,3 & 3,-2 \\
+C & 3,-2 & 0,-3 & -3,0 \\
+D & 2,2 & 1,0 & -3,2
+\end{array}
+\]
+\begin{itemize}
+    \item Unique NE: $(1/3, 1/3, 1/3)$ survives ($\alpha_1=\alpha_2=0.2$).
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\textbf{\textcolor{WarmGold}{New boundary equilibrium:}}
+\begin{itemize}
+    \item Optimizers play $r_1=(1,0,0)$ and $r_2=(0,1,0)$.
+    \item Aggregate play:
+          $x_1 = (0.96, 0.02, 0.02)$,
+          $x_2 = (0.02, 0.82, 0.16)$.
+    \item $U$ and $M$ are unique best responses, while $C, D, L, R$ are played \textcolor{WarmGold}{only by behavioral types}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------
+\section{Discussion \& Summary}
+%--------------------------------------------------
+
+\begin{frame}{Implications \& Limitations}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Empirical implication:}}
+          Individual non-Nash play $\neq$ aggregate failure \parencite{fehr2005individual}; aggregate deviations have a testable boundary structure.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Paper's scope (authors):}}
+          Not a selection theorem---optimizers are not uniquely incentivized to pick $r_i$ when indifferent.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{Own assessment:}}
+          Assumes common knowledge of $(\alpha_i, b_i)$ and exogenous $b_i$; empirical identification requires separating $\alpha_i$ from $b_i$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+    \item \textbf{\textcolor{OxfordBlue}{Surviving Nash equilibria:}}
+          Aggregate play recovers $\sigma \in \mathrm{NE}(G)$ iff $\alpha_i b_i(a_i) \le \sigma_i(a_i)$ for all $i, a_i$.
+    \medskip
+    \item \textbf{\textcolor{OxfordBlue}{Pruning:}}
+          Pure Nash equilibria vanish whenever behavioral types put positive mass on any off-equilibrium action.
+    \medskip
+    \item \textbf{\textcolor{WarmGold}{New equilibria:}}
+          Any non-Nash aggregate equilibrium must lie on $\partial D(\alpha,b)$, sustained purely by behavioral types playing non-optimal actions.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------
+\section*{References}
+%--------------------------------------------------
+
+\begin{frame}{References}
+  \scriptsize
+  \printbibliography[heading=none]
+\end{frame}
+
+\begingroup
+\showcheatsheetfalse
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[align=center] at (current page.center) {%
+      {\Huge\bfseries\textcolor{OxfordBlue}{Thank You for Your Attention!}}\\[0.8cm]
+      {\Large\textcolor{WarmGold}{Questions \& Discussion}}%
+    };
+  \end{tikzpicture}
+\end{frame}
+\endgroup
+
+\end{document}

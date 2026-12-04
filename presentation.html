@@ -20,42 +20,32 @@
   <style>
     :root {
       --oxford: #021c47;
-      --oxford-mid: #1a3766;
-      --oxford-light: #dde6f0;
-      --oxford-pale: #eef3f9;
-      --gold: #876428;
-      --gold-light: #f6efe2;
-      --green: #1b7a2b;
-      --green-light: #e6f4e8;
-      --red: #a61c1c;
-      --red-light: #fbeaea;
-      --ink: #1e2430;
-      --muted: #5a6578;
-      --sidebar-w: 190px;
-      --footer-h: 38px;
+      --oxford-mid: #1d4ed8;
+      --oxford-light: #dbeafe;
+      --oxford-pale: #eff6ff;
+      --gold: #92400e;
+      --gold-light: #fef3c7;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --red: #b91c1c;
+      --red-light: #fee2e2;
+      --ink: #0f172a;
+      --muted: #1e293b;
+      --sidebar-w: 0px;
+      --footer-h: 34px;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background: #f4f6f9;
+      background: #ffffff;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
     }
 
-    /* Persistent Berkeley-style Left Sidebar */
+    /* Hide sidebar in live 16:9 projector view */
     #beamer-sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: var(--sidebar-w);
-      background: var(--oxford-light);
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid rgba(2, 28, 71, 0.12);
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      display: none !important;
     }
     #beamer-sidebar.hidden-chrome {
       transform: translateX(-100%);
@@ -127,22 +117,23 @@
       font-family: monospace;
     }
 
-    /* Persistent Notation Cheatsheet Footer */
+    /* Compact High-Contrast Notation Footer */
     #beamer-footer {
       position: fixed;
-      left: var(--sidebar-w);
+      left: 0;
       right: 0;
       bottom: 0;
       height: var(--footer-h);
-      background: var(--oxford-light);
-      color: var(--oxford);
+      background: #e2e8f0;
+      color: #0f172a;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 22px;
+      padding: 0 24px;
       font-size: 16px;
-      border-top: 1px solid rgba(2, 28, 71, 0.12);
+      font-weight: 500;
+      border-top: 2px solid var(--oxford);
       transition: opacity 0.2s ease;
     }
     #beamer-footer.hidden-chrome {
@@ -161,14 +152,14 @@
       white-space: nowrap;
     }
 
-    /* Offset Reveal container when sidebar is visible */
+    /* Full 16:9 Reveal container above slim footer */
     .reveal-viewport {
       background: #ffffff;
     }
     .reveal {
       position: fixed !important;
       top: 0;
-      left: var(--sidebar-w);
+      left: 0;
       right: 0;
       bottom: var(--footer-h);
       width: auto !important;
@@ -191,7 +182,7 @@
       padding: 0;
       display: flex !important;
       flex-direction: column;
-      font-size: 21px;
+      font-size: 24px;
       line-height: 1.42;
       color: var(--ink);
       transform-style: flat !important;
@@ -204,9 +195,9 @@
     .frame-header {
       background: var(--oxford);
       color: #fff;
-      padding: 15px 34px;
+      padding: 14px 36px;
       font-family: 'Crimson Pro', Georgia, serif;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: 0.01em;
       border-bottom: 3px solid var(--gold);
@@ -290,7 +281,7 @@
     }
     ul.clean-list.compact li {
       margin-bottom: 8px;
-      font-size: 19px;
+      font-size: 21px;
     }
 
     /* Two-column layouts */
@@ -308,14 +299,14 @@
     /* Boxes */
     .math-box {
       background: var(--oxford-pale);
-      border-left: 4px solid var(--oxford);
+      border-left: 5px solid var(--oxford);
       padding: 12px 18px;
       border-radius: 0 6px 6px 0;
       margin: 12px 0;
     }
     .gold-box {
       background: var(--gold-light);
-      border-left: 4px solid var(--gold);
+      border-left: 5px solid var(--gold);
       padding: 12px 18px;
       border-radius: 0 6px 6px 0;
       margin: 12px 0;
@@ -330,7 +321,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
     table.payoff th, table.payoff td {
-      border: 1px solid #c5d0df;
+      border: 2px solid #475569;
       padding: 7px 14px;
       text-align: center;
       min-width: 68px;
@@ -353,10 +344,10 @@
     /* Interactive Controls Panel */
     .ctrl-panel {
       background: #f8fafc;
-      border: 1px solid #d7e0ec;
+      border: 2px solid #64748b;
       border-radius: 8px;
       padding: 12px 16px;
-      font-size: 17.5px;
+      font-size: 18px;
     }
     .ctrl-row {
       display: flex;
@@ -369,9 +360,9 @@
     }
     .ctrl-row label {
       min-width: 118px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--oxford);
-      font-size: 17.5px;
+      font-size: 18px;
     }
     .ctrl-row input[type="range"] {
       flex: 1;
@@ -379,33 +370,33 @@
       cursor: pointer;
     }
     .ctrl-val {
-      min-width: 48px;
+      min-width: 52px;
       text-align: right;
       font-family: monospace;
       font-weight: 700;
       color: var(--gold);
-      font-size: 17.5px;
+      font-size: 18px;
     }
 
     .status-pill {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 6px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       margin: 6px 0;
     }
-    .status-ok { background: var(--green-light); color: var(--green); border: 1px solid #9ad1a4; }
-    .status-bad { background: var(--red-light); color: var(--red); border: 1px solid #e3a7a7; }
-    .status-warn { background: var(--gold-light); color: var(--gold); border: 1px solid #dcc498; }
+    .status-ok { background: var(--green-light); color: var(--green); border: 2px solid #15803d; }
+    .status-bad { background: var(--red-light); color: var(--red); border: 2px solid #b91c1c; }
+    .status-warn { background: var(--gold-light); color: var(--gold); border: 2px solid #92400e; }
 
     .btn-small {
       background: var(--oxford);
       color: #fff;
-      border: none;
+      border: 2px solid var(--oxford);
       border-radius: 5px;
       padding: 5px 11px;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s;
@@ -414,7 +405,7 @@
     .btn-small.secondary {
       background: #fff;
       color: var(--oxford);
-      border: 1px solid var(--oxford);
+      border: 2px solid var(--oxford);
     }
     .btn-small.secondary.active {
       background: var(--gold);
@@ -426,7 +417,7 @@
       width: 100%;
       height: 390px;
       background: #fff;
-      border: 1px solid #dce4ef;
+      border: 2px solid #64748b;
       border-radius: 8px;
     }
     .plot-box.tall { height: 445px; }
@@ -1466,8 +1457,8 @@
   <script>
     // 1. Initialize Reveal.js
     Reveal.initialize({
-      width: 1140,
-      height: 700,
+      width: 1280,
+      height: 720,
       margin: 0.02,
       minScale: 0.2,
       maxScale: 2.0,
@@ -1684,23 +1675,23 @@
         {
           type: 'scatter3d', mode: 'lines',
           x: [0, b[0]], y: [0, b[1]], z: [0, b[2]],
-          line: { color: '#9aa7b8', width: 2, dash: 'dot' },
+          line: { color: '#475569', width: 3.5, dash: 'dot' },
           name: `0 → b${prefix}`, hoverinfo: 'skip'
         },
         // Three axis-parallel orthant edges from alpha*b to vertices of D
         {
           type: 'scatter3d', mode: 'lines',
           x: lx, y: ly, z: lz,
-          line: { color: '#876428', width: 2.5, dash: 'dash' },
+          line: { color: '#92400e', width: 4, dash: 'dash' },
           name: `α${prefix}b${prefix} → ∂D${prefix}`
         },
         // Point alpha*b
         {
           type: 'scatter3d', mode: 'markers+text',
           x: [ab[0]], y: [ab[1]], z: [ab[2]],
-          marker: { size: 6, color: '#876428', symbol: 'diamond' },
+          marker: { size: 10, color: '#92400e', symbol: 'diamond' },
           text: [`α${prefix}b${prefix}`], textposition: 'bottom right',
-          textfont: { color: '#876428', size: 12 },
+          textfont: { color: '#92400e', size: 15 },
           name: `α${prefix}b${prefix} (lower bound)`
         }
       ];
@@ -1709,9 +1700,9 @@
         traces.push({
           type: 'scatter3d', mode: 'markers+text',
           x: [b[0]], y: [b[1]], z: [b[2]],
-          marker: { size: 6, color: '#876428' },
+          marker: { size: 10, color: '#92400e' },
           text: [`b${prefix}`], textposition: 'top right',
-          textfont: { color: '#876428', size: 13 },
+          textfont: { color: '#92400e', size: 15 },
           name: `b${prefix} (behavioral)`
         });
       }
@@ -1752,6 +1743,17 @@
       update3DSimplex();
     }
 
+    function plotlySceneAxis(titleText, range = [0, 1.12]) {
+      return {
+        title: { text: titleText, font: { size: 17, color: '#0f172a' } },
+        range,
+        tickfont: { size: 13.5, color: '#0f172a' },
+        gridcolor: '#94a3b8',
+        linecolor: '#0f172a',
+        zerolinecolor: '#0f172a'
+      };
+    }
+
     function update3DSimplex() {
       const a = parseFloat(document.getElementById('s3d-alpha').value);
       document.getElementById('s3d-alpha-val').textContent = a.toFixed(2);
@@ -1775,7 +1777,7 @@
         {
           type: 'scatter3d', mode: 'lines',
           x: [1, 0, 0, 1], y: [0, 1, 0, 0], z: [0, 0, 1, 0],
-          line: { color: '#021c47', width: 4 },
+          line: { color: '#021c47', width: 5 },
           name: 'Δ(Aᵢ) boundary', hoverinfo: 'skip'
         },
         // Feasible sub-simplex D_i(alpha, b)
@@ -1785,7 +1787,7 @@
           y: [D[0][1], D[1][1], D[2][1]],
           z: [D[0][2], D[1][2], D[2][2]],
           i: [0], j: [1], k: [2],
-          color: '#f6efe2', opacity: 0.75,
+          color: '#fef3c7', opacity: 0.78,
           name: 'Dᵢ(α, b)', hoverinfo: 'skip'
         },
         {
@@ -1793,46 +1795,46 @@
           x: [D[0][0], D[1][0], D[2][0], D[0][0]],
           y: [D[0][1], D[1][1], D[2][1], D[0][1]],
           z: [D[0][2], D[1][2], D[2][2], D[0][2]],
-          line: { color: '#876428', width: 4 },
+          line: { color: '#92400e', width: 5 },
           name: '∂Dᵢ(α, b)'
         },
         // Segment r_i to b_i
         {
           type: 'scatter3d', mode: 'lines',
           x: [s3dR[0], s3dB[0]], y: [s3dR[1], s3dB[1]], z: [s3dR[2], s3dB[2]],
-          line: { color: '#021c47', width: 3, dash: 'dash' },
+          line: { color: '#021c47', width: 4, dash: 'dash' },
           name: 'Convex comb.'
         },
         // Projection drop lines to p1-p2 plane
         {
           type: 'scatter3d', mode: 'lines',
           x: [x[0], x[0]], y: [x[1], x[1]], z: [x[2], 0],
-          line: { color: '#1b7a2b', width: 2, dash: 'dot' },
+          line: { color: '#15803d', width: 3.5, dash: 'dot' },
           showlegend: false, hoverinfo: 'skip'
         },
         // Points r_i, b_i, x_i
         {
           type: 'scatter3d', mode: 'markers+text',
           x: [s3dR[0]], y: [s3dR[1]], z: [s3dR[2]],
-          marker: { size: 6, color: '#021c47' },
+          marker: { size: 10, color: '#021c47' },
           text: ['rᵢ'], textposition: 'top left',
-          textfont: { color: '#021c47', size: 13 },
+          textfont: { color: '#021c47', size: 15 },
           name: 'rᵢ (optimizer)'
         },
         {
           type: 'scatter3d', mode: 'markers+text',
           x: [s3dB[0]], y: [s3dB[1]], z: [s3dB[2]],
-          marker: { size: 6, color: '#876428' },
+          marker: { size: 10, color: '#92400e' },
           text: ['bᵢ'], textposition: 'top right',
-          textfont: { color: '#876428', size: 13 },
+          textfont: { color: '#92400e', size: 15 },
           name: 'bᵢ (behavioral)'
         },
         {
           type: 'scatter3d', mode: 'markers+text',
           x: [x[0]], y: [x[1]], z: [x[2]],
-          marker: { size: 8, color: '#1b7a2b', line: { color: '#fff', width: 2 } },
+          marker: { size: 12, color: '#15803d', line: { color: '#fff', width: 2 } },
           text: ['xᵢ'], textposition: 'middle right',
-          textfont: { color: '#1b7a2b', size: 14 },
+          textfont: { color: '#15803d', size: 16 },
           name: 'xᵢ (aggregate)'
         },
         ...alphaToSimplexTraces(a, s3dB, D, 'ᵢ', false)
@@ -1840,13 +1842,14 @@
 
       const layout = {
         uirevision: 'keep',
+        font: { size: 15, color: '#0f172a' },
         margin: { l: 0, r: 0, t: 10, b: 0 },
         showlegend: true,
-        legend: { x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.85)', font: { size: 11 } },
+        legend: { x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 13, color: '#0f172a' } },
         scene: {
-          xaxis: { title: 'p₁', range: [0, 1.15] },
-          yaxis: { title: 'p₂', range: [0, 1.15] },
-          zaxis: { title: 'p₃', range: [0, 1.15] },
+          xaxis: plotlySceneAxis('p₁', [0, 1.15]),
+          yaxis: plotlySceneAxis('p₂', [0, 1.15]),
+          zaxis: plotlySceneAxis('p₃', [0, 1.15]),
           camera: { eye: { x: 1.55, y: 1.55, z: 1.05 } },
           aspectmode: 'cube'
         }
@@ -1888,23 +1891,24 @@
       }
 
       const data = [
-        { x: br1_x, y: br1_y, mode: 'lines', line: { color: '#021c47', width: 3.5 }, name: 'BR₁(r₂)' },
-        { x: br2_x, y: br2_y, mode: 'lines', line: { color: '#876428', width: 3.5 }, name: 'BR₂(r₁)' },
+        { x: br1_x, y: br1_y, mode: 'lines', line: { color: '#021c47', width: 4.5 }, name: 'BR₁(r₂)' },
+        { x: br2_x, y: br2_y, mode: 'lines', line: { color: '#92400e', width: 4.5 }, name: 'BR₂(r₁)' },
         {
           x: [rStar], y: [rStar], mode: 'markers+text',
-          marker: { size: 11, color: '#1b7a2b', line: { color: '#fff', width: 2 } },
+          marker: { size: 13, color: '#15803d', line: { color: '#fff', width: 2 } },
           text: [`(${rStar.toFixed(2)}, ${rStar.toFixed(2)})`],
           textposition: 'top right',
-          textfont: { color: '#1b7a2b', size: 13 },
+          textfont: { color: '#15803d', size: 15 },
           name: 'Equilibrium (r₁*, r₂*)'
         }
       ];
       const layout = {
-        margin: { l: 50, r: 20, t: 20, b: 48 },
-        xaxis: { title: 'r₂', range: [-0.03, 1.05], zeroline: true },
-        yaxis: { title: 'r₁', range: [-0.03, 1.05], zeroline: true },
-        legend: { x: 0.60, y: 0.96, bgcolor: 'rgba(255,255,255,0.85)' },
-        plot_bgcolor: '#f8fafd'
+        font: { size: 15, color: '#0f172a' },
+        margin: { l: 60, r: 20, t: 24, b: 54 },
+        xaxis: { title: { text: 'r₂', font: { size: 18, color: '#0f172a' } }, range: [-0.03, 1.05], zeroline: true, gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        yaxis: { title: { text: 'r₁', font: { size: 18, color: '#0f172a' } }, range: [-0.03, 1.05], zeroline: true, gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        legend: { x: 0.56, y: 0.96, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 14, color: '#0f172a' } },
+        plot_bgcolor: '#ffffff'
       };
       Plotly.react('plot-br-fp', data, layout, { displayModeBar: false, responsive: true });
     }
@@ -1994,23 +1998,24 @@
       const data = [
         {
           x: aGrid, y: boundGrid,
-          fill: 'tozeroy', fillcolor: 'rgba(27, 122, 43, 0.16)',
-          line: { color: '#1b7a2b', width: 3 },
+          fill: 'tozeroy', fillcolor: 'rgba(21, 128, 61, 0.22)',
+          line: { color: '#15803d', width: 4.5 },
           mode: 'lines', name: 'Upper bound ᾱ(a)'
         },
         {
           x: [a], y: [alpha],
           mode: 'markers',
-          marker: { size: 12, color: survives ? '#021c47' : '#a61c1c', line: { color: '#fff', width: 2 } },
+          marker: { size: 14, color: survives ? '#021c47' : '#b91c1c', line: { color: '#fff', width: 2.5 } },
           name: 'Current (a, α)'
         }
       ];
       const layout = {
-        margin: { l: 55, r: 20, t: 28, b: 48 },
-        title: { text: 'Aggregate-Attainable Region in (a, α)-Space', font: { size: 15, color: '#021c47' } },
-        xaxis: { title: 'Payoff asymmetry a', range: [1, 5] },
-        yaxis: { title: 'Behavioral share α', range: [0, 0.92] },
-        legend: { x: 0.52, y: 0.96, bgcolor: 'rgba(255,255,255,0.85)' }
+        font: { size: 15, color: '#0f172a' },
+        margin: { l: 64, r: 20, t: 38, b: 56 },
+        title: { text: 'Aggregate-Attainable Region in (a, α)-Space', font: { size: 18, color: '#021c47' } },
+        xaxis: { title: { text: 'Payoff asymmetry a', font: { size: 17, color: '#0f172a' } }, range: [1, 5], gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        yaxis: { title: { text: 'Behavioral share α', font: { size: 17, color: '#0f172a' } }, range: [0, 0.92], gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        legend: { x: 0.48, y: 0.96, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 14, color: '#0f172a' } }
       };
       Plotly.react('plot-ex1', data, layout, { displayModeBar: false, responsive: true });
     }
@@ -2102,23 +2107,24 @@
       const data = [
         {
           x: bGrid, y: maxAlpha,
-          fill: 'tozeroy', fillcolor: 'rgba(2, 28, 71, 0.14)',
-          line: { color: '#021c47', width: 3 },
+          fill: 'tozeroy', fillcolor: 'rgba(29, 78, 216, 0.18)',
+          line: { color: '#1d4ed8', width: 4.5 },
           mode: 'lines', name: 'Mixed NE survives'
         },
         {
           x: [b1], y: [alpha],
           mode: 'markers',
-          marker: { size: 12, color: mixSurv ? '#1b7a2b' : '#a61c1c', line: { color: '#fff', width: 2 } },
+          marker: { size: 14, color: mixSurv ? '#15803d' : '#b91c1c', line: { color: '#fff', width: 2.5 } },
           name: 'Current (b₁, α)'
         }
       ];
       const layout = {
-        margin: { l: 55, r: 20, t: 28, b: 48 },
-        title: { text: 'Survival Region of Mixed NE σᵐⁱˣ in (b₁, α)-Space', font: { size: 15, color: '#021c47' } },
-        xaxis: { title: 'Behavioral weight b₁(U)', range: [0, 1] },
-        yaxis: { title: 'Behavioral share α', range: [0, 0.92] },
-        legend: { x: 0.50, y: 0.96, bgcolor: 'rgba(255,255,255,0.85)' }
+        font: { size: 15, color: '#0f172a' },
+        margin: { l: 64, r: 20, t: 38, b: 56 },
+        title: { text: 'Survival Region of Mixed NE σᵐⁱˣ in (b₁, α)-Space', font: { size: 18, color: '#021c47' } },
+        xaxis: { title: { text: 'Behavioral weight b₁(U)', font: { size: 17, color: '#0f172a' } }, range: [0, 1], gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        yaxis: { title: { text: 'Behavioral share α', font: { size: 17, color: '#0f172a' } }, range: [0, 0.92], gridcolor: '#cbd5e1', tickfont: { size: 14, color: '#0f172a' } },
+        legend: { x: 0.46, y: 0.96, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 14, color: '#0f172a' } }
       };
       Plotly.react('plot-ex2', data, layout, { displayModeBar: false, responsive: true });
     }
@@ -2162,9 +2168,9 @@
         {
           type: 'scatter3d', mode: 'lines+text',
           x: [1, 0, 0, 1], y: [0, 1, 0, 0], z: [0, 0, 1, 0],
-          line: { color: '#021c47', width: 4 },
+          line: { color: '#021c47', width: 5 },
           text: ['a₁', 'a₂', 'a₃', ''], textposition: 'top center',
-          textfont: { color: '#021c47', size: 13 },
+          textfont: { color: '#021c47', size: 15 },
           name: 'Δ(Aᵢ)'
         },
         {
@@ -2173,26 +2179,27 @@
           y: [D[0][1], D[1][1], D[2][1]],
           z: [D[0][2], D[1][2], D[2][2]],
           i: [0], j: [1], k: [2],
-          color: '#f6efe2', opacity: 0.85, name: 'ri Dᵢ'
+          color: '#fef3c7', opacity: 0.85, name: 'ri Dᵢ'
         },
         {
           type: 'scatter3d', mode: 'lines',
           x: [D[0][0], D[1][0], D[2][0], D[0][0]],
           y: [D[0][1], D[1][1], D[2][1], D[0][1]],
           z: [D[0][2], D[1][2], D[2][2], D[0][2]],
-          line: { color: '#876428', width: 5 },
+          line: { color: '#92400e', width: 5.5 },
           name: '∂Dᵢ (rᵢ(aₖ)=0)'
         },
         ...alphaToSimplexTraces(a, b, D, 'ᵢ', true)
       ];
       const layout = {
         uirevision: 'keep',
+        font: { size: 15, color: '#0f172a' },
         margin: { l: 0, r: 0, t: 10, b: 0 },
-        legend: { x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.85)', font: { size: 11 } },
+        legend: { x: 0.02, y: 0.98, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 13, color: '#0f172a' } },
         scene: {
-          xaxis: { title: 'x(a₁)', range: [0, 1.1] },
-          yaxis: { title: 'x(a₂)', range: [0, 1.1] },
-          zaxis: { title: 'x(a₃)', range: [0, 1.1] },
+          xaxis: plotlySceneAxis('x(a₁)', [0, 1.12]),
+          yaxis: plotlySceneAxis('x(a₂)', [0, 1.12]),
+          zaxis: plotlySceneAxis('x(a₃)', [0, 1.12]),
           camera: { eye: { x: 1.5, y: 1.5, z: 1.15 } },
           aspectmode: 'cube'
         }
@@ -2464,9 +2471,9 @@
           {
             type: 'scatter3d', mode: 'lines+text',
             x: [1, 0, 0, 1], y: [0, 1, 0, 0], z: [0, 0, 1, 0],
-            line: { color: '#021c47', width: 3 },
+            line: { color: '#021c47', width: 5 },
             text: vLabels, textposition: 'top center',
-            textfont: { color: '#021c47', size: 12 },
+            textfont: { color: '#021c47', size: 15 },
             name: `Δ(A${sub})`
           },
           // Sub-simplex D_i
@@ -2476,32 +2483,32 @@
             y: [DP[0][1], DP[1][1], DP[2][1]],
             z: [DP[0][2], DP[1][2], DP[2][2]],
             i: [0], j: [1], k: [2],
-            color: '#f6efe2', opacity: 0.78, name: `D${sub}(α${sub}, b${sub})`
+            color: '#fef3c7', opacity: 0.78, name: `D${sub}(α${sub}, b${sub})`
           },
           {
             type: 'scatter3d', mode: 'lines',
             x: [DP[0][0], DP[1][0], DP[2][0], DP[0][0]],
             y: [DP[0][1], DP[1][1], DP[2][1], DP[0][1]],
             z: [DP[0][2], DP[1][2], DP[2][2], DP[0][2]],
-            line: { color: '#876428', width: 4 },
+            line: { color: '#92400e', width: 5 },
             name: `∂D${sub} (boundary)`
           },
           // Unique NE (1/3, 1/3, 1/3)
           {
             type: 'scatter3d', mode: 'markers+text',
             x: [1/3], y: [1/3], z: [1/3],
-            marker: { size: 7, color: '#021c47', symbol: 'diamond' },
+            marker: { size: 10, color: '#1d4ed8', symbol: 'diamond' },
             text: ['σ* (NE)'], textposition: 'top center',
-            textfont: { color: '#021c47', size: 12 },
+            textfont: { color: '#1d4ed8', size: 15 },
             name: 'Unique NE (1/3,1/3,1/3)'
           },
           // Aggregate profile x_i on ∂D_i
           {
             type: 'scatter3d', mode: 'markers+text',
             x: [xP[0]], y: [xP[1]], z: [xP[2]],
-            marker: { size: 8, color: res.eqHolds ? '#1b7a2b' : '#a61c1c' },
+            marker: { size: 12, color: res.eqHolds ? '#15803d' : '#b91c1c', line: { color: '#fff', width: 2 } },
             text: [`x${sub}`], textposition: 'top right',
-            textfont: { color: res.eqHolds ? '#1b7a2b' : '#a61c1c', size: 13 },
+            textfont: { color: res.eqHolds ? '#15803d' : '#b91c1c', size: 16 },
             name: `x${sub} on ∂D${sub}`
           },
           ...alphaToSimplexTraces(aP, bP, DP, sub, true)
@@ -2509,13 +2516,14 @@
 
         const layout = {
           uirevision: ex3ViewMode,
-          margin: { l: 0, r: 0, t: 28, b: 0 },
-          title: { text: `Player ${ex3Player}: x${sub} on ∂D${sub}, b${sub}, and α${sub}b${sub}`, font: { size: 14, color: '#021c47' } },
-          legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(255,255,255,0.85)', font: { size: 10.5 } },
+          font: { size: 15, color: '#0f172a' },
+          margin: { l: 0, r: 0, t: 34, b: 0 },
+          title: { text: `Player ${ex3Player}: x${sub} on ∂D${sub}, b${sub}, and α${sub}b${sub}`, font: { size: 17, color: '#021c47' } },
+          legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(255,255,255,0.92)', font: { size: 12.5, color: '#0f172a' } },
           scene: {
-            xaxis: { title: axTitles[0], range: [0, 1.1] },
-            yaxis: { title: axTitles[1], range: [0, 1.1] },
-            zaxis: { title: axTitles[2], range: [0, 1.1] },
+            xaxis: plotlySceneAxis(axTitles[0], [0, 1.12]),
+            yaxis: plotlySceneAxis(axTitles[1], [0, 1.12]),
+            zaxis: plotlySceneAxis(axTitles[2], [0, 1.12]),
             camera: { eye: { x: 1.5, y: 1.5, z: 1.1 } },
             aspectmode: 'cube'
           }
@@ -2570,19 +2578,20 @@
           {
             type: 'scatter3d', mode: 'markers',
             x: [a2], y: [ex3B2[2]], z: [curMargin],
-            marker: { size: 7, color: '#876428', line: { color: '#fff', width: 2 } },
+            marker: { size: 11, color: '#92400e', line: { color: '#fff', width: 2.5 } },
             name: 'Current (α₂, b₂(R))'
           }
         ];
 
         const layout = {
           uirevision: ex3ViewMode,
-          margin: { l: 0, r: 0, t: 28, b: 0 },
-          title: { text: 'P1 Incentive Margin: u₁(U, x₂) − max{u₁(C, x₂), u₁(D, x₂)} ≥ 0', font: { size: 13.5, color: '#021c47' } },
+          font: { size: 15, color: '#0f172a' },
+          margin: { l: 0, r: 0, t: 34, b: 0 },
+          title: { text: 'P1 Incentive Margin: u₁(U, x₂) − max{u₁(C, x₂), u₁(D, x₂)} ≥ 0', font: { size: 16.5, color: '#021c47' } },
           scene: {
-            xaxis: { title: 'α₂' },
-            yaxis: { title: 'b₂(R)' },
-            zaxis: { title: 'Payoff margin' },
+            xaxis: plotlySceneAxis('α₂', [0, 0.9]),
+            yaxis: plotlySceneAxis('b₂(R)', [0, 1]),
+            zaxis: { title: { text: 'Payoff margin', font: { size: 17, color: '#0f172a' } }, tickfont: { size: 13.5, color: '#0f172a' }, gridcolor: '#94a3b8' },
             camera: { eye: { x: 1.55, y: -1.55, z: 1.1 } }
           }
         };

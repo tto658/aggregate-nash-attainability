@@ -144,6 +144,9 @@
       left: 0;
       bottom: 0;
     }
+    body.no-footer .reveal {
+      bottom: 0;
+    }
 
     .reveal .slides {
       text-align: left;
@@ -501,7 +504,7 @@
       </section>
 
       <!-- SLIDE 3: MOTIVATION -->
-      <section data-chrome="true" data-section="1">
+      <section data-chrome="true" data-footer="false" data-section="1">
         <div class="frame-header">Motivation &amp; Research Question</div>
         <div class="frame-body">
           <ul class="clean-list">
@@ -531,7 +534,7 @@
       </section>
 
       <!-- SLIDE 5: SETUP -->
-      <section data-chrome="true" data-section="2">
+      <section data-chrome="true" data-footer="false" data-section="2">
         <div class="frame-header">Heterogeneous-Population Setup</div>
         <div class="frame-body">
           <p style="margin:0 0 14px; font-size:20px;">
@@ -1457,19 +1460,18 @@
       const slide = Reveal.getCurrentSlide();
       if (!slide) return;
       const showChrome = slide.getAttribute('data-chrome') !== 'false';
+      const showFooter = showChrome && slide.getAttribute('data-footer') !== 'false';
       const sec = slide.getAttribute('data-section') || '0';
 
       const wasNoChrome = document.body.classList.contains('no-chrome');
-      if (showChrome) {
-        document.body.classList.remove('no-chrome');
-        sidebar.classList.remove('hidden-chrome');
-        footer.classList.remove('hidden-chrome');
-      } else {
-        document.body.classList.add('no-chrome');
-        sidebar.classList.add('hidden-chrome');
-        footer.classList.add('hidden-chrome');
-      }
-      if (wasNoChrome === showChrome) {
+      const wasNoFooter = document.body.classList.contains('no-footer');
+
+      document.body.classList.toggle('no-chrome', !showChrome);
+      document.body.classList.toggle('no-footer', !showFooter);
+      sidebar.classList.toggle('hidden-chrome', !showChrome);
+      footer.classList.toggle('hidden-chrome', !showFooter);
+
+      if (wasNoChrome === showChrome || wasNoFooter === showFooter) {
         Reveal.layout();
       }
 

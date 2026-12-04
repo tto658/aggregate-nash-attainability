@@ -1231,19 +1231,20 @@
         <div class="frame-body">
           <p style="margin:0 0 6px; font-size:20px; line-height:1.35;"><span class="ox">Aggregate equilibrium set:</span> $H^A(G; \alpha, b)$ is the set of aggregate profiles $x = (1-\alpha)r + \alpha b$ induced by heterogeneous-population equilibria $r$.</p>
           <p style="margin:0 0 10px; font-size:20px; line-height:1.35;"><span class="ox">Aggregate-feasible set:</span> $D(\alpha, b) = \{ x : x_i(a_i) \ge \alpha_i b_i(a_i) \;\forall i, a_i \}$, with relative interior $\mathrm{ri}\,D(\alpha,b)$ (strict $&gt;$) and boundary $\partial D(\alpha,b)$.</p>
-          <div class="gold-box" style="padding:10px 16px; margin:4px 0 10px;">
-            <div class="gd" style="font-size:20px; margin-bottom:4px;">Proposition 2 (Additional aggregate equilibria are boundary equilibria):</div>
-            <div style="font-size:19.5px; line-height:1.38;">
-              Restricted to $\mathrm{ri}\,D(\alpha,b)$, the aggregate profiles induced by heterogeneous-population equilibria coincide with the Nash equilibria of $G$:
-              <div style="text-align:center; font-size:22px; margin:5px 0;">
-                $H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b) \quad \Longrightarrow \quad H^A(G; \alpha, b) \setminus \mathrm{NE}(G) \subseteq \partial D(\alpha, b)$
+          <div class="gold-box" style="padding:12px 18px; margin:4px 0 6px;">
+            <div class="gd" style="font-size:20px; margin-bottom:6px;">Proposition 2 (Additional aggregate equilibria are boundary equilibria):</div>
+            <div style="font-size:19.5px; line-height:1.4;">
+              Restricted to $\mathrm{ri}\,D(\alpha,b)$, the aggregate strategy profiles induced by heterogeneous-population equilibria coincide with the Nash equilibria of the original game:
+              <div style="text-align:center; font-size:22px; margin:6px 0;">
+                $H^A(G; \alpha, b) \cap \mathrm{ri}\,D(\alpha, b) = \mathrm{NE}(G) \cap \mathrm{ri}\,D(\alpha, b) \quad \Longrightarrow \quad H^A(G; \alpha, b) \setminus \mathrm{NE}(G) \subseteq \partial D(\alpha, b).$
               </div>
+              Moreover, if $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$, then for every role $i \in N$ and every action $a_i \in A_i$ that is not optimal against $x_{-i}$,
+              <div style="text-align:center; font-size:21px; margin:4px 0;">
+                $x_i(a_i) = \alpha_i b_i(a_i),$
+              </div>
+              so optimizing agents assign it zero probability ($r_i(a_i) = 0$). Since $x \notin \mathrm{NE}(G)$, <span class="gd">at least one</span> such action satisfies $x_i(a_i) = \alpha_i b_i(a_i) &gt; 0$.
             </div>
           </div>
-          <ul class="clean-list compact" style="font-size:19.5px; line-height:1.38;">
-            <li>Moreover, if $x \in H^A(G;\alpha,b) \setminus \mathrm{NE}(G)$, then for every role $i \in N$ and every action $a_i \in A_i$ not optimal against $x_{-i}$, $x_i(a_i) = \alpha_i b_i(a_i)$ (optimizing agents assign $r_i(a_i) = 0$).</li>
-            <li>Since $x \notin \mathrm{NE}(G)$, <span class="gd">at least one</span> such action satisfies $x_i(a_i) = \alpha_i b_i(a_i) &gt; 0$.</li>
-          </ul>
         </div>
         <aside class="notes">
           Feasible set D(alpha, b) is the product of those sub-simplices across all roles. Takeaway: any new equilibrium must lie on the boundary partial D(alpha, b), where non-optimal actions are played exclusively by behavioral types (r_i = 0), and at least one such action has positive behavioral mass.

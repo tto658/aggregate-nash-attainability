@@ -149,12 +149,19 @@
     }
 
     .reveal .slides {
+      width: 100% !important;
+      height: 100% !important;
+      left: 0 !important;
+      top: 0 !important;
+      transform: none !important;
       text-align: left;
       transform-style: flat !important;
       perspective: none !important;
     }
     .reveal .slides section {
-      height: 100%;
+      width: 100% !important;
+      height: 100% !important;
+      top: 0 !important;
       box-sizing: border-box;
       padding: 0;
       display: flex !important;
@@ -404,6 +411,7 @@
       list-style: none;
       padding: 0;
       margin: 0 auto;
+      width: 100%;
       max-width: 680px;
     }
     .toc-list li {
@@ -1415,11 +1423,7 @@
   <script>
     // 1. Initialize Reveal.js
     Reveal.initialize({
-      width: 1280,
-      height: 654,
-      margin: 0,
-      minScale: 0.2,
-      maxScale: 2.0,
+      disableLayout: true,
       hash: true,
       slideNumber: false,
       controls: true,
